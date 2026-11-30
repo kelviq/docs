@@ -9,6 +9,27 @@ import { ChangelogFilter } from "/snippets/changelog-filter.jsx";
 
 <ChangelogFilter products={["App","JS SDK","React SDK","Node SDK","Python SDK","JS Promotions UI","MCP Server","CLI","API"]} />
 
+
+<Update label="v1.31" description="November 28, 2026" tags={["API"]}>
+
+### New Features
+
+#### Manage licenses from your backend
+
+Your backend can now read and manage licenses and their activations, which until now was only possible in the dashboard.
+
+- [List Licenses](/api-reference/license/list-licenses) (`GET /license/`) returns the licenses your organization has issued.
+- [Retrieve a License](/api-reference/license/retrieve-a-license) (`GET /license/{licenseId}/`) returns one license with its customer, plan and subscription.
+- [Update a License](/api-reference/license/update-a-license) (`PATCH /license/{licenseId}/`) changes `enabled`, `activationLimit` or `expiresOn`.
+- [List License Instances](/api-reference/license/list-license-instances) (`GET /license/{licenseId}/instances/`) returns the instances (activations) of one license, so you can show a customer which devices their license is active on. Deactivated instances are included, with `deactivatedAt` set.
+
+Send `enabled: false` to disable a license, for example when its order is refunded, and `enabled: true` to bring it back. Its instances are kept, so re-enabling restores every activation.
+
+`licenseId` is the license's `id`, not the license key. It comes back in the `license` array on orders, subscriptions and invoices, and in the activate and validate responses.
+
+All four endpoints require a Server API Key. Activate, validate and deactivate still accept a Client API Key as well. See [License keys](/product-catalog/license-keys).
+</Update>
+
 <Update label="v1.30" description="November 27, 2026" tags={["App"]}>
 
 <Frame>
@@ -46,7 +67,6 @@ Each member now picks their own **Email** and **Mobile** notifications in **Sett
 </Frame>
 
 Read [Notifications](/settings/notifications).
-
 </Update>
 
 <Update label="v1.29" description="November 20, 2026" tags={["App"]}>
