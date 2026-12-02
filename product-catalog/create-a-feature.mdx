@@ -36,9 +36,11 @@ Create the feature once, then reuse it across plans. Creating a feature does not
    - **Meter** for purchased or consumed quantities.
    - **Customizable** for a numeric limit or setting.
    <Frame>
-     <img src="/images/create-a-feature/feature-type-options.webp" alt="The Feature type menu with Boolean, Meter and Customizable" style={{ maxWidth: "560px" }} />
+     <img src="/images/create-a-feature/feature-type-options.webp" alt="The Feature type list: Boolean to turn a feature on or off, Meter for usage you report and limit, and Customizable for limits or settings" style={{ maxWidth: "560px" }} />
    </Frame>
-7. For a Meter or Customizable feature, enter the singular and plural units under **Feature unit**. For example, use `call` and `calls`, or `seat` and `seats`.
+7. For a Meter or Customizable feature, enter **Feature unit (singular)** and **Feature unit (plural)**. For example, `call` and `calls`, or `seat` and `seats`. For a Meter, this is the unit you report usage in.
+
+   To report in one unit and show customers another, turn on **Use different feature units for customers** (Meter only). Enter **Customer unit (singular)** and **Customer unit (plural)**, then how many feature units make one customer unit. For example, track storage in `KB` and sell it in `GB`, with 1 GB = 1,000,000 KB. Buyers see the customer unit at checkout.
 8. Click **Create**.
 
 <Tabs>
@@ -49,7 +51,7 @@ Create the feature once, then reuse it across plans. Creating a feature does not
   </Tab>
   <Tab title="Meter">
     <Frame>
-      <img src="/images/create-a-feature/create-feature-meter.webp" alt="The Create feature dialog for a Meter feature, Form responses, with the units response and responses" style={{ maxWidth: "560px" }} />
+      <img src="/images/create-a-feature/create-feature-meter.webp" alt="A Meter feature reported in KB and shown to customers in GB, with Use different feature units for customers on and 1 GB equal to 1,000,000 KB" style={{ maxWidth: "560px" }} />
     </Frame>
   </Tab>
   <Tab title="Customizable">
@@ -60,6 +62,8 @@ Create the feature once, then reuse it across plans. Creating a feature does not
 </Tabs>
 
 Turn on **Create more** before saving if you want the form to remain open for another feature.
+
+You can also create a Meter feature while adding a usage charge to a plan. Type a name in the feature box and choose **Add “name” as a new feature**. The same **Create feature** dialog opens with the type set to Meter, so you can enter its units before you price it.
 
 <Note>
   The dashboard creates Meter features for pre-aggregated usage. Your application reports the quantity with the usage reporting API or an SDK. A purchased quantity such as seats can also come from checkout or a subscription update.
