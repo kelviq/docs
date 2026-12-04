@@ -106,7 +106,14 @@ Contact us before you open the form. It asks for a destination Stripe account ID
 
 4. **Submit it, and tell us.** Once Lemon Squeezy has copied the cards, your migration contact moves your card subscriptions with you, so that their renewals continue on Kelviq.
 
-Lemon Squeezy only lets subscriptions paid by card move to another provider. A subscriber who pays another way, such as PayPal, subscribes again on Kelviq. Kelviq checkout takes [PayPal for subscriptions](/checkout/payment-methods), so they can keep paying the way they do today.
+<Info>
+**Before your subscriptions are moved**
+
+1. **Turn off customer emails in Lemon Squeezy.** Disable every customer email notification in your Lemon Squeezy settings, so that subscribers don't get Lemon Squeezy emails about a subscription that now bills on Kelviq.
+2. **Stop listening to Lemon Squeezy webhooks.** Delete the webhook in Lemon Squeezy, or update your handler to ignore its events, so that a Lemon Squeezy event for a moved subscription doesn't change that customer's access in your app.
+</Info>
+
+Lemon Squeezy only lets subscriptions paid by card move to another provider. A subscriber who pays another way, such as PayPal, subscribes again on Kelviq with a card or another [payment method](/checkout/payment-methods) that Kelviq checkout takes. Kelviq doesn't take PayPal.
 
 <Note>
 Submit the form well before March 31, 2027. The cards have to be copied, and the subscriptions moved, before Lemon Squeezy stops processing payments.
@@ -168,7 +175,7 @@ To move your subscribers as well, you need one more thing: the Stripe account ID
 
 * **Your country.** Kelviq pays out to businesses registered in 120 countries. See the [supported payout countries](/getstarted/review-process#supported-payout-countries).
 * **What you sell.** SaaS, software, digital downloads and memberships are supported. The [acceptable use policy](/legal/approved-prohibited-policy) has the full list.
-* **How your customers pay.** Cards, Apple Pay, Google Pay, PayPal, UPI and local methods. See [payment methods](/checkout/payment-methods).
+* **How your customers pay.** Cards, Apple Pay, Google Pay, UPI and local methods. See [payment methods](/checkout/payment-methods).
 
 ---
 

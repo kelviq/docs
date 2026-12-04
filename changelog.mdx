@@ -10,6 +10,23 @@ import { ChangelogFilter } from "/snippets/changelog-filter.jsx";
 <ChangelogFilter products={["App","JS SDK","React SDK","Node SDK","Python SDK","JS Promotions UI","MCP Server","CLI","API"]} />
 
 
+<Update label="v1.32" description="December 4, 2026" tags={["API"]}>
+
+### New Features
+
+#### Undo a scheduled cancellation
+
+A subscription cancelled with `CURRENT_PERIOD_ENDS`, or with a `SPECIFIC_DATE` still in the future, keeps running until that date. Your backend can now remove the scheduled end before it takes effect, so the subscription renews as usual.
+
+- [Cancel a scheduled update](/api-reference/subscriptions/cancel-a-scheduled-update) (`DELETE /subscriptions/{subscriptionId}/scheduled-update/`) clears the subscription's `endDate`, `canceledAt` and cancellation details, and returns `subscriptionId`, `status` and `billingPeriodEndTime`.
+
+Nothing is charged at the time of the call. The next charge is the normal renewal on `billingPeriodEndTime`.
+
+Kelviq sends `subscription.updated` with `end_date` set to `null` and the earlier date in `previous_attributes.end_date`.
+
+The request fails with `400` when the subscription isn't scheduled to cancel or has already ended. A subscription that has ended can't be restored, so create a new one. See [Undo a cancellation](/product-catalog/subscriptions#undo-a-cancellation).
+</Update>
+
 <Update label="v1.31" description="November 28, 2026" tags={["API"]}>
 
 ### New Features

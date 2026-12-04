@@ -2068,6 +2068,32 @@
           }
         }
       },
+      "CancelScheduledUpdateResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "A confirmation message.",
+            "example": "Scheduled update cancelled successfully"
+          },
+          "subscriptionId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The subscription that will now renew."
+          },
+          "status": {
+            "type": "string",
+            "description": "The subscription's status, unchanged by the undo.",
+            "example": "active"
+          },
+          "billingPeriodEndTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the subscription next renews."
+          }
+        }
+      },
       "CancelSubscriptionResponse": {
         "type": "object",
         "properties": {
@@ -10256,6 +10282,68 @@
                 },
                 "example": {
                   "message": "Subscription cancellation processed successfully."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/scheduled-update/": {
+      "delete": {
+        "tags": [
+          "Subscriptions"
+        ],
+        "summary": "Cancel a scheduled update",
+        "description": "Undoes a cancellation that has not taken effect yet, so the subscription renews as usual.\n\nA subscription cancelled with `CURRENT_PERIOD_ENDS`, or with a `SPECIFIC_DATE` still in the future, keeps running until that date. Until then, call this endpoint to remove the scheduled end. Nothing is charged now. The next charge is the normal renewal on `billingPeriodEndTime`.\n\nThe subscription's `endDate`, `canceledAt` and cancellation details are cleared, and Kelviq sends `subscription.updated` with the previous `end_date`.\n\nThe request fails with `400` when the subscription isn't scheduled to cancel, or has already ended. A subscription that has ended can't be restored. Create a new one instead.",
+        "operationId": "cancelScheduledUpdate",
+        "x-mint": {
+          "content": "<Info>Click the base URL in the API playground and select the **Sandbox** host for test data or the **Production** host for live data. Use credentials from the same environment.</Info>"
+        },
+        "parameters": [
+          {
+            "name": "subscriptionId",
+            "in": "path",
+            "required": true,
+            "description": "The unique identifier of the subscription that is scheduled to cancel.",
+            "example": "78058918-9746-4280-9b9b-1bd5115eec6e",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The scheduled cancellation was removed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancelScheduledUpdateResponse"
+                },
+                "example": {
+                  "message": "Scheduled update cancelled successfully",
+                  "subscriptionId": "78058918-9746-4280-9b9b-1bd5115eec6e",
+                  "status": "active",
+                  "billingPeriodEndTime": "2027-01-01T00:00:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The cancellation can't be undone.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "detail": "This subscription is not scheduled to cancel."
                 }
               }
             }
