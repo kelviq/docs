@@ -100,6 +100,14 @@ Under the default payment behavior, downgrades also apply immediately. If the cu
 
 When cancelling, choose whether the subscription should end immediately or at the end of the current billing period. A plan downgrade and a subscription cancellation are separate actions: the downgrade follows the payment behavior you choose, while the cancellation follows the timing option you select.
 
+### Undo a cancellation
+
+A subscription set to cancel at the end of the billing period keeps running until then, and the cancellation can be undone at any point before that date. From your backend, call [Cancel a scheduled update](/api-reference/subscriptions/cancel-a-scheduled-update).
+
+The subscription then renews on its usual day. Nothing is charged at the time of the undo, and the customer keeps their access throughout. Kelviq sends `subscription.updated` with `end_date` back to `null`.
+
+Once the subscription has ended, the cancellation can't be undone and the customer needs a new subscription.
+
 ## Pause a subscription
 
 A paused subscription stops billing and stops access. The customer isn't charged, their entitlements return `hasAccess: false`, and plan changes are blocked until the subscription resumes. Cancelling stays available.

@@ -800,7 +800,7 @@ An instance of ReportUsageResponse (Object), which includes:
 
 ## Subscriptions
 
-The subscriptions module allows you to list, retrieve, create, preview updates, update, and cancel customer subscriptions. You can access these operations via the `subscriptions` attribute on an initialized Kelviq client instance.
+The subscriptions module allows you to list, retrieve, create, preview updates, update, and cancel customer subscriptions, and cancel a scheduled update. You can access these operations via the `subscriptions` attribute on an initialized Kelviq client instance.
 
 ### List subscriptions
 
@@ -1083,6 +1083,50 @@ try {
 An instance of `CancelSubscriptionResponse`, which includes:
 
 * `message` : A confirmation message indicating the result of the cancellation request.
+
+
+### Cancel a scheduled update.
+
+A subscription cancelled with `CURRENT_PERIOD_ENDS`, or with a `SPECIFIC_DATE` still in the future, can be restored until it ends. It then renews as usual, and nothing is charged at the time of the call.
+
+```typescript
+try {
+    const response = await client.subscriptions.cancelScheduledUpdate({
+        subscriptionId: "sub_node_78058918"
+    });
+    console.log(response.billingPeriodEndTime);
+} catch (e) {
+    console.error(`Error undoing cancellation: ${e}`);
+}
+```
+
+
+<Accordion title="Response">
+
+  ```json
+   {
+      "message": "Scheduled update cancelled successfully",
+      "subscriptionId": "78058918-9746-4280-9b9b-1bd5115eec6e",
+      "status": "active",
+      "billingPeriodEndTime": "2027-01-01T00:00:00Z"
+   }
+  ```
+</Accordion>
+
+**Required Parameters**:
+
+* `subscriptionId` : The unique identifier of the subscription that is scheduled to cancel.
+
+**Returns**:
+
+An instance of `CancelScheduledUpdateResponse`, which includes:
+
+* `message` : A confirmation message.
+* `subscriptionId` : The subscription that will now renew.
+* `status` : The subscription's status, unchanged by the undo.
+* `billingPeriodEndTime` : When the subscription next renews.
+
+The call fails if the subscription isn't scheduled to cancel or has already ended. A subscription that has ended can't be restored, so create a new one instead.
 
 
 ---
