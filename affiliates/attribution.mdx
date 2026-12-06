@@ -18,7 +18,7 @@ If both are present, the **coupon wins**.
 
 ### The tracked link
 
-The link looks like `https://api.kelviq.com/api/v1/affiliate/r/<program-handle>/<code>/`. When someone opens it, Kelviq:
+Copy the link from the affiliate's page. It goes through Kelviq first, so the visit can be counted. When someone opens it, Kelviq:
 
 1. Records the click.
 2. Remembers the visitor, so repeat visits count as one **unique lead**.
@@ -29,7 +29,7 @@ Links only redirect to your program's own website. A suspended or revoked code s
 
 ### Passing the code to checkout
 
-If you create checkout sessions from your own backend, include the code in the session metadata under `ref` or `affiliate_code`. The sale is then credited to that affiliate even when no coupon is used.
+If you create checkout sessions from your own backend, include the code in the session [metadata](/checkout/checkout-metadata) under `ref`, `affiliate_code` or `affiliateCode`. The sale is then credited to that affiliate even when no coupon is used.
 
 ## When a sale is credited
 
