@@ -176,6 +176,26 @@
             ]
           },
           {
+            "group": "Affiliates",
+            "icon": "/icons/user.svg",
+            "pages": [
+              "affiliates/overview",
+              "affiliates/create-a-program",
+              "affiliates/manage-affiliates",
+              "affiliates/join-a-program",
+              "affiliates/attribution"
+            ]
+          },
+          {
+            "group": "Revenue splits",
+            "icon": "/icons/receipt.svg",
+            "pages": [
+              "revenue-splits/overview",
+              "revenue-splits/create-a-split",
+              "revenue-splits/receive-a-split"
+            ]
+          },
+          {
             "group": "Payouts",
             "icon": "/icons/wallet.svg",
             "pages": [
