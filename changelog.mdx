@@ -10,7 +10,7 @@ import { ChangelogFilter } from "/snippets/changelog-filter.jsx";
 <ChangelogFilter products={["App","JS SDK","React SDK","Node SDK","Python SDK","JS Promotions UI","MCP Server","CLI","API"]} />
 
 
-<Update label="v1.33" description="December 7, 2026" tags={["API"]}>
+<Update label="v1.34" description="December 7, 2026" tags={["API"]}>
 
 ### Changes
 
@@ -23,6 +23,31 @@ Two additions to existing webhook payloads let you track what each payment cost 
 - The refund object sent by `refund.created` and `refund.updated` now includes `transaction_id`, the refund's own transaction in `GET /transaction/`. It is set once the refund is confirmed.
 
 Kelviq's fee is not returned on a refund, so the fee on a refunded payment is `platform_fee_units` from its `invoice.paid` event, matched by `order_id`. See [Platform fee per payment](/guides/webhooks#platform-fee-per-payment).
+</Update>
+
+<Update label="v1.33" description="December 4, 2026" tags={["App"]}>
+
+<Frame>
+  <video controls preload="metadata" poster="/images/changelog/2026-12-04-poster.webp" src="/videos/changelog-2026-12-04.mp4" style={{ width: "100%", aspectRatio: "16 / 10" }}>
+    Your browser does not support the video tag.
+  </video>
+</Frame>
+
+## Set up checkout: a link or the code
+
+**Get Link** is now **Set up checkout**, on every product and in each plan's **⋯** menu. Pick the plans, discounts and custom fields on the left. On the right, copy the checkout link, or switch to **cURL**, **Node.js** or **Python** for server code that creates the same checkout, with your settings already filled in.
+
+<Frame>
+  <img src="/images/checkout/get-link-dialog.webp" alt="The Set up checkout dialog for VoiceForge AI: Business, Creator and Free plans with Business as the default at $990 a month, and the Link tab showing the sandbox checkout link with Copy checkout link" />
+</Frame>
+
+Read [Configure checkout](/checkout/checkout-configuration).
+
+## Create a meter while you price it
+
+Adding a usage charge to a plan for a feature that doesn't exist yet? Type its name and choose **Add “name” as a new feature**. The **Create feature** dialog opens with the type set to Meter, so the new meter gets its units before you price it. Each unit field now says what it's for, with examples, including the customer unit buyers see at checkout.
+
+Read [Create a feature](/product-catalog/create-a-feature).
 </Update>
 
 <Update label="v1.32" description="December 4, 2026" tags={["API"]}>
@@ -40,6 +65,7 @@ Nothing is charged at the time of the call. The next charge is the normal renewa
 Kelviq sends `subscription.updated` with `end_date` set to `null` and the earlier date in `previous_attributes.end_date`.
 
 The request fails with `400` when the subscription isn't scheduled to cancel or has already ended. A subscription that has ended can't be restored, so create a new one. See [Undo a cancellation](/product-catalog/subscriptions#undo-a-cancellation).
+
 </Update>
 
 <Update label="v1.31" description="November 28, 2026" tags={["API"]}>
