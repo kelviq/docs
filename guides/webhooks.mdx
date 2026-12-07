@@ -167,6 +167,28 @@ Kelviq sends `invoice.paid` whenever an invoice is paid, including invoices that
 
 For request-time access checks, query the customer's current entitlements instead of relying on a local webhook-derived subscription state.
 
+### Platform fee per payment
+
+Every `invoice.paid` payload reports the Kelviq fee charged on the payment in `data.object`:
+
+| Field | Description |
+| --- | --- |
+| `platform_fee` | Kelviq fee charged on this payment, as a decimal string. |
+| `platform_fee_units` | The same fee in minor units. |
+| `platform_fee_currency` | Currency of the fee. This is the settlement currency, which can differ from the invoice `currency`. |
+| `transaction_id` | ID of the payment's transaction. Look it up in `GET /transaction/` for the itemized fee breakdown, tax, and net payout. |
+
+All four are `null` when nothing was charged: on an invoice that isn't paid yet (`invoice.created` for an open invoice, `invoice.payment_failed`) and on a zero-total invoice such as a trial or a fully discounted order.
+
+### Transaction IDs
+
+Payment and refund payloads carry a `transaction_id` that identifies the matching entry in `GET /transaction/`:
+
+| Payload | `transaction_id` refers to | `null` when |
+| --- | --- | --- |
+| `invoice.*` | The payment that settled the invoice. | The invoice is unpaid or has a zero total. |
+| `refund.*` | The refund itself, a separate transaction from the payment. | The refund is not confirmed yet. It is `null` on `refund.created` and set on the `refund.updated` that reports success. |
+
 ### Failed invoice payments
 
 Kelviq sends `invoice.payment_failed` when a subscription invoice payment fails or requires customer action. Use `data.object.subscription_id` and the embedded `customer` to identify the affected account. The invoice `status` is `PAYMENT_FAILED` for a failed attempt and can remain `OPEN` when the payment requires customer action.
@@ -224,7 +246,9 @@ Both events fire whichever surface made the change: the dashboard, the customer 
 * `PARTIAL_REFUND` for a partial refund
 * `REFUNDED` for a full refund
 
-The `order.refunded` payload does not include the refunded amount. Read `amount` or `amount_units` from `refund.created` and `refund.updated` when you need the exact value.
+Every order payload includes `refunded_total` and `refunded_total_units`, the cumulative amount refunded on the order in the order's `currency`. Both are zero until a refund is issued. Read `amount` or `amount_units` from `refund.created` and `refund.updated` when you need the value of one individual refund.
+
+Kelviq's fee on a payment is not returned when the payment is refunded. To track that cost, store `platform_fee_units` from `invoice.paid` against its `order_id`, and match it to the order when `order.refunded` arrives.
 
 ---
 
@@ -425,6 +449,8 @@ The request body is a JSON object with the following top-level fields:
       "paid_at": "2026-04-01T17:36:41Z",
       "amount_total": "10.00",
       "amount_total_units": 1000,
+      "refunded_total": "0.00",
+      "refunded_total_units": 0,
       "currency": "USD",
       "subscription_id": "2c78e8f0-892e-406c-9896-18c69d3026c4",
       "product": {
@@ -481,6 +507,8 @@ The request body is a JSON object with the following top-level fields:
       "paid_at": "2026-04-01T17:36:41Z",
       "amount_total": "10.00",
       "amount_total_units": 1000,
+      "refunded_total": "0.00",
+      "refunded_total_units": 0,
       "currency": "USD",
       "subscription_id": "2c78e8f0-892e-406c-9896-18c69d3026c4",
       "product": {
@@ -540,6 +568,8 @@ The request body is a JSON object with the following top-level fields:
       "paid_at": "2026-04-01T17:36:41Z",
       "amount_total": "10.00",
       "amount_total_units": 1000,
+      "refunded_total": "10.00",
+      "refunded_total_units": 1000,
       "currency": "USD",
       "subscription_id": "2c78e8f0-892e-406c-9896-18c69d3026c4",
       "product": {
@@ -1023,6 +1053,10 @@ The request body is a JSON object with the following top-level fields:
       "amount_total": "40",
       "amount_total_units": 4000,
       "currency": "USD",
+      "transaction_id": null,
+      "platform_fee": null,
+      "platform_fee_units": null,
+      "platform_fee_currency": null,
       "due_date": null,
       "attempt_count": 0,
       "next_payment_attempt": null,
@@ -1073,12 +1107,16 @@ The request body is a JSON object with the following top-level fields:
       "amount_total": "40",
       "amount_total_units": 4000,
       "currency": "USD",
+      "transaction_id": "7c1f0f6e-5b0a-4c57-9a41-2f6f3c1d8e90",
+      "platform_fee": "1.84",
+      "platform_fee_units": 184,
+      "platform_fee_currency": "USD",
       "due_date": null,
       "attempt_count": 1,
       "next_payment_attempt": null,
       "failure_details": null,
       "payment_link": null,
-      "order_id": null,
+      "order_id": "ORD-20260402055633-K3TQ9",
       "customer_id": "c479275c-6987-4e0b-9aca-46e6e83226aa",
       "customer": {
         "id": "c479275c-6987-4e0b-9aca-46e6e83226aa",
@@ -1149,6 +1187,10 @@ The request body is a JSON object with the following top-level fields:
       "amount_total": "40",
       "amount_total_units": 4000,
       "currency": "USD",
+      "transaction_id": null,
+      "platform_fee": null,
+      "platform_fee_units": null,
+      "platform_fee_currency": null,
       "paid_at": null,
       "due_date": "2026-08-01T10:14:22Z",
       "attempt_count": 1,
@@ -1184,6 +1226,7 @@ The request body is a JSON object with the following top-level fields:
       "currency": "USD",
       "reason": "REQUESTED_BY_CUSTOMER",
       "order_id": "ORD-20260402042513-8M80C",
+      "transaction_id": null,
       "customer": {
         "id": "c479275c-6987-4e0b-9aca-46e6e83226aa",
         "name": "Geo Jacob",
@@ -1224,6 +1267,7 @@ The request body is a JSON object with the following top-level fields:
       "currency": "USD",
       "reason": "REQUESTED_BY_CUSTOMER",
       "order_id": "ORD-20260402042513-8M80C",
+      "transaction_id": "b8f4a2c6-1d39-4e7a-9c05-7a3e5d1f2b84",
       "customer": {
         "id": "c479275c-6987-4e0b-9aca-46e6e83226aa",
         "name": "Geo Jacob",

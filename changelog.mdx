@@ -10,6 +10,21 @@ import { ChangelogFilter } from "/snippets/changelog-filter.jsx";
 <ChangelogFilter products={["App","JS SDK","React SDK","Node SDK","Python SDK","JS Promotions UI","MCP Server","CLI","API"]} />
 
 
+<Update label="v1.33" description="December 7, 2026" tags={["API"]}>
+
+### Changes
+
+#### Fees and refunded totals in webhooks
+
+Two additions to existing webhook payloads let you track what each payment cost you, including when it is later refunded. Both are new fields, so existing handlers keep working.
+
+- The invoice object sent by `invoice.paid` now includes `platform_fee`, `platform_fee_units`, and `platform_fee_currency`, the Kelviq fee charged on the payment, and `transaction_id`, the payment's transaction in `GET /transaction/`. They are `null` on unpaid and zero-total invoices.
+- The order object sent by `order.created`, `order.updated`, and `order.refunded` now includes `refunded_total` and `refunded_total_units`, the cumulative amount refunded on the order.
+- The refund object sent by `refund.created` and `refund.updated` now includes `transaction_id`, the refund's own transaction in `GET /transaction/`. It is set once the refund is confirmed.
+
+Kelviq's fee is not returned on a refund, so the fee on a refunded payment is `platform_fee_units` from its `invoice.paid` event, matched by `order_id`. See [Platform fee per payment](/guides/webhooks#platform-fee-per-payment).
+</Update>
+
 <Update label="v1.32" description="December 4, 2026" tags={["API"]}>
 
 ### New Features
