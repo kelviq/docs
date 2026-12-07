@@ -176,13 +176,13 @@ Every `invoice.paid` payload reports the Kelviq fee charged on the payment in `d
 | `platform_fee` | Kelviq fee charged on this payment, as a decimal string. |
 | `platform_fee_units` | The same fee in minor units. |
 | `platform_fee_currency` | Currency of the fee. This is the settlement currency, which can differ from the invoice `currency`. |
-| `transaction_id` | ID of the payment's transaction. Look it up in `GET /transaction/` for the itemized fee breakdown, tax, and net payout. |
+| `transaction_id` | ID of the payment's transaction. Pass it to [Retrieve a transaction](/api-reference/transactions/retrieve-a-transaction) for the itemized fee breakdown, tax, and net payout. |
 
 All four are `null` when nothing was charged: on an invoice that isn't paid yet (`invoice.created` for an open invoice, `invoice.payment_failed`) and on a zero-total invoice such as a trial or a fully discounted order.
 
 ### Transaction IDs
 
-Payment and refund payloads carry a `transaction_id` that identifies the matching entry in `GET /transaction/`:
+Payment and refund payloads carry a `transaction_id`. Pass it to [Retrieve a transaction](/api-reference/transactions/retrieve-a-transaction) (`GET /transaction/{transactionId}/`) to read that transaction:
 
 | Payload | `transaction_id` refers to | `null` when |
 | --- | --- | --- |

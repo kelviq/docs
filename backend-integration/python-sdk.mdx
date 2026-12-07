@@ -1533,7 +1533,7 @@ Only payment methods with status `"succeeded"` are included in results.
 
 ## Transactions
 
-The synchronous and asynchronous `transactions` clients list financial transactions for your organization, ordered newest first.
+The synchronous and asynchronous `transactions` clients list and retrieve financial transactions for your organization.
 
 ### List transactions
 
@@ -1601,6 +1601,56 @@ page = await async_client.transactions.list(status="success")
 * `page_size` : Number of results per page. Defaults to 10, maximum 100.
 
 **Returns:** A `TransactionListResponse` Pydantic model with `count`, `next`, `previous`, and `results: List[TransactionResponse]`. Each transaction includes an itemized `morFeeBreakdown` (Merchant of Record fee components) when applicable — empty when no such fee applies.
+
+### Retrieve a transaction
+
+Returns one transaction by its ID, in the same shape as an entry of the list. Pass the `transaction_id` from an `invoice.*` or `refund.*` [webhook payload](/guides/webhooks#transaction-ids) to read the fee breakdown, tax, and net payout of that payment or refund.
+
+**Synchronous:**
+
+```python
+transaction = client.transactions.retrieve("5b274952-0e54-48f6-aec6-e8a3f202b12e")
+
+print(transaction.morFee, transaction.netPayout)
+```
+
+**Asynchronous:**
+
+```python
+transaction = await async_client.transactions.retrieve("5b274952-0e54-48f6-aec6-e8a3f202b12e")
+```
+
+<Accordion title="Response">
+```json
+{
+  "id": "5b274952-0e54-48f6-aec6-e8a3f202b12e",
+  "order": { "id": "ORD-20260715123000-A1B2C" },
+  "createdOn": "2026-07-28T10:30:00Z",
+  "currency": "USD",
+  "currencySymbol": "$",
+  "amountTotal": 100,
+  "morFee": 4,
+  "morFeeBreakdown": [
+    { "name": "fixed_fee", "percentage": null, "valueUnits": 40, "currency": "USD" },
+    { "name": "base_fee", "percentage": "2.9", "valueUnits": 290, "currency": "USD" },
+    { "name": "subscription_fee", "percentage": "0.7", "valueUnits": 70, "currency": "USD" }
+  ],
+  "collectedTax": 0,
+  "netPayout": 96,
+  "status": "success",
+  "transactionType": "CHARGE",
+  "paymentMethodType": "card",
+  "availableOn": "2026-08-04",
+  "isSettled": false,
+  "paymentMethodName": "visa",
+  "last4": "4242"
+}
+```
+</Accordion>
+
+**Required Parameters:**
+
+* `transactionId` : The transaction's ID.
 
 ---
 

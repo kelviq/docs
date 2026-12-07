@@ -8756,6 +8756,50 @@
         }
       }
     },
+    "/transaction/{transactionId}/": {
+        "get": {
+            "tags": [
+                "Transactions"
+            ],
+            "summary": "Retrieve a transaction",
+            "description": "Returns a single financial transaction by its ID, in the same shape as an entry of the transaction list. Use it to look up the `transaction_id` sent in `invoice.*` and `refund.*` webhook payloads and read the itemized Merchant of Record fee breakdown, tax, and net payout. Requires a Server API Key.",
+            "operationId": "retrieveTransaction",
+            "x-mint": {
+                "content": "<Info>Click the base URL in the API playground and select the **Sandbox** host for test data or the **Production** host for live data. Use credentials from the same environment.</Info>"
+            },
+            "parameters": [
+                {
+                    "name": "transactionId",
+                    "in": "path",
+                    "required": true,
+                    "description": "The transaction's UUID: the `id` of a transaction object, or the `transaction_id` of a webhook payload.",
+                    "schema": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "example": "7c1f0f6e-5b0a-4c57-9a41-2f6f3c1d8e90"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "The transaction.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TransactionResponse"
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized — missing or invalid API key."
+                },
+                "404": {
+                    "description": "No transaction with that ID for the authenticated organization."
+                }
+            }
+        }
+    },
     "/orders/": {
       "get": {
         "tags": [
