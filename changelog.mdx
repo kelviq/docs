@@ -10,6 +10,28 @@ import { ChangelogFilter } from "/snippets/changelog-filter.jsx";
 <ChangelogFilter products={["App","JS SDK","React SDK","Node SDK","Python SDK","JS Promotions UI","MCP Server","CLI","API"]} />
 
 
+<Update label="js-checkout v1.2.0" description="December 7, 2026" tags={["JS SDK"]}>
+
+### New Features
+
+#### Embed a static checkout link
+
+`@kelviq/js-checkout` 1.2.0 accepts a [static checkout link](/checkout/static-checkout-url) in `open()` and `embed()`, as well as a checkout session URL. You can now show checkout as an overlay or inline on your own page without a backend call.
+
+```js
+Kelviq.open({
+  url: 'https://www.kelviq.com/buy/{PRODUCT_UUID}/?plan_identifier=pro&charge_period=MONTHLY',
+  onSuccess: (order) => console.log('Paid', order.orderId),
+});
+```
+
+- Without `success_url` on the link, the checkout finishes inside your page and `onSuccess` fires.
+- Sandbox links (`https://www.kelviq.com/sandbox/buy/…`) work the same way.
+- The `@1` script tag picks up the new version. With npm, run `npm install @kelviq/js-checkout@latest`.
+
+Read [Embed checkout on your site](/checkout/embed-checkout).
+</Update>
+
 <Update label="v1.34" description="December 7, 2026" tags={["API","Node SDK","Python SDK"]}>
 
 ### New Features
