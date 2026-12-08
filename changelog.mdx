@@ -10,6 +10,80 @@ import { ChangelogFilter } from "/snippets/changelog-filter.jsx";
 <ChangelogFilter products={["App","JS SDK","React SDK","Node SDK","Python SDK","JS Promotions UI","MCP Server","CLI","API"]} />
 
 
+<Update label="v3.0.0" description="December 7, 2026" tags={["Node SDK"]}>
+
+Version 3.0.0 brings the SDK in line with what the API already accepts and returns. Existing calls keep working.
+
+### New Features
+
+#### Embedded checkout and more checkout options
+
+- [`checkout.createSession()`](/backend-integration/node-sdk#checkout) accepts `uiMode`. Set it to `"embedded"` for a checkout shown inside your own page; `successUrl` is then optional.
+- It also accepts `cancelUrl`, `discountCode`, `email`, `plansEnabled`, `billingPeriodsEnabled`, `customFields` and `customization`.
+
+#### Pause and resume subscriptions
+
+- [`subscriptions.pause()`](/backend-integration/node-sdk#pause-a-subscription) stops billing and access for a number of months, until a date, or until you resume.
+- [`subscriptions.resume()`](/backend-integration/node-sdk#resume-a-subscription) restores both, with a choice of when billing restarts.
+
+#### Revenue splits in transactions
+
+- `transactions.list({ includeSplits: true })` adds the revenue-split and affiliate-commission rows (`SPLIT_DEBIT`, `SPLIT_CREDIT`, `SPLIT_RETURN`, `SPLIT_CLAWBACK`).
+- Transactions carry `splitDetails` and `sharing`, and the fee breakdown can include a `split_fee` component.
+
+### Improvements
+
+- `subscriptions.create()` accepts `trialPeriod`, `currencyCode` and `cancelUrl`.
+- `subscriptions.cancel()` accepts `cancellationFeedback` and `cancellationComment`.
+- `subscriptions.list()` accepts a `status` filter, one status or an array of them.
+- `subscriptions.cancelScheduledUpdate()` undoes a cancellation that has not taken effect yet.
+- Subscriptions return `isCustomPricing`, `canceledAt`, `cancellationReason`, `cancellationFeedback`, `cancellationComment`, `createdOn`, `modifiedOn` and, on retrieve, `discount`.
+- `customers.create()` and `customers.update()` accept `billingAddress`, and `customers.list()` accepts `search`.
+- `charges.create()` accepts `successUrl` and `cancelUrl`, and returns the plan's `files` and `links` and any `license` issued.
+
+### Deprecated
+
+- `startDateAfter` and `startDateBefore` on `subscriptions.list()`. The API ignores them; use `modifiedOnAfter` and `modifiedOnBefore`.
+
+</Update>
+
+<Update label="v3.0.0" description="December 7, 2026" tags={["Python SDK"]}>
+
+Version 3.0.0 brings the SDK in line with what the API already accepts and returns. Existing calls keep working.
+
+### New Features
+
+#### Embedded checkout and more checkout options
+
+- [`checkout.create_session()`](/backend-integration/python-sdk#checkout) accepts `uiMode`. Set it to `"embedded"` for a checkout shown inside your own page; `successUrl` is then optional.
+- It also accepts `cancelUrl`, `discountCode`, `email`, `plansEnabled`, `billingPeriodsEnabled`, `customFields` and `customization`.
+
+#### Pause and resume subscriptions
+
+- [`subscriptions.pause()`](/backend-integration/python-sdk#pause-a-subscription) stops billing and access for a number of months, until a date, or until you resume.
+- [`subscriptions.resume()`](/backend-integration/python-sdk#resume-a-subscription) restores both, with a choice of when billing restarts.
+
+#### Revenue splits in transactions
+
+- `transactions.list(include_splits=True)` adds the revenue-split and affiliate-commission rows (`SPLIT_DEBIT`, `SPLIT_CREDIT`, `SPLIT_RETURN`, `SPLIT_CLAWBACK`).
+- Transactions carry `splitDetails` and `sharing`, and the fee breakdown can include a `split_fee` component.
+
+### Improvements
+
+- `subscriptions.create()` accepts `trialPeriod`, `currencyCode` and `cancelUrl`.
+- `subscriptions.cancel()` accepts `cancellationFeedback` and `cancellationComment`.
+- `subscriptions.list()` accepts a `status` filter, one status or a list of them.
+- `subscriptions.cancel_scheduled_update()` undoes a cancellation that has not taken effect yet.
+- Subscriptions return `isCustomPricing`, `canceledAt`, `cancellationReason`, `cancellationFeedback`, `cancellationComment`, `createdOn`, `modifiedOn`, `pausedAt`, `pauseResumesAt` and, on retrieve, `discount`.
+- `customers.create()` and `customers.update()` accept `billingAddress`, and `customers.list()` accepts `search`.
+- `charges.create()` accepts `successUrl` and `cancelUrl`, and returns the plan's `files` and `links` and any `license` issued.
+- Fixed `subscriptions.pause()` and `subscriptions.resume()` on the async client, which failed before.\n
+### Deprecated
+
+- `startDateAfter` and `startDateBefore` on `subscriptions.list()`. The API ignores them; use `modifiedOnAfter` and `modifiedOnBefore`. Passing either now emits a `DeprecationWarning`.
+
+</Update>
+
 <Update label="v1.34" description="December 7, 2026" tags={["API","Node SDK","Python SDK"]}>
 
 ### New Features

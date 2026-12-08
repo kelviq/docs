@@ -169,6 +169,33 @@ All methods are available in both synchronous and asynchronous versions, dependi
 
 ---
 
+### List customers
+
+Returns a paginated list of customers, newest first.
+
+**Synchronous**:
+
+```python
+page = client.customers.list(search="acme", page=1, page_size=20)
+
+for customer in page.results:
+    print(customer.customerId, customer.email)
+```
+
+**Asynchronous**:
+
+```python
+page = await async_client.customers.list(search="acme", page=1, page_size=20)
+```
+
+**Optional Parameters:**
+
+* `search` (str): Matches against the customer's name, email and customer ID.
+* `page` (int): Page number to return.
+* `page_size` (int): Number of results per page.
+
+**Returns:** A `PaginatedCustomerResponse` with `count`, `next`, `previous`, and `results: List[CustomerResponse]`.
+
 ### Creates a new customer
 
 
@@ -222,6 +249,7 @@ All methods are available in both synchronous and asynchronous versions, dependi
 
 * `name` (str): The name of the customer.
 * `metadata` (Dict[str, str]): A dictionary of custom key-value pairs to store additional information about the customer.
+* `billingAddress` (BillingAddress | dict): The customer's billing address, with `line1`, `line2`, `city`, `state`, `postalCode` and `country`. `country` (ISO 3166-1 alpha-2) is required when an address is sent. Example: `{"line1": "1 Main St", "city": "Austin", "state": "TX", "postalCode": "78701", "country": "US"}`.
 
 
 **Returns:**
@@ -233,6 +261,7 @@ An instance of `CustomerResponse` (Pydantic model), representing the newly creat
 * `email` (str): The customer's email.
 * `details` ([Dict[str, Any]]): Any server-added details about the customer (typically read-only).
 * `metadata` ([Dict[str, str]]): The metadata associated with the customer.
+* `billingAddress` (BillingAddress): The customer's billing address, when one is stored.
 * `createdOn` (string) : ISO 8601 timestamp of when the customer was created.
 * `modifiedOn` (string) : ISO 8601 timestamp of when the customer was last modified.
 
@@ -292,6 +321,7 @@ This operation performs a partial update (PATCH), so you only need to provide th
 * `email` (str): The email address of the customer. Must be a valid email format.
 * `name` (str): The name of the customer.
 * `metadata` (Dict[str, str]): A dictionary of custom key-value pairs to store additional information about the customer.
+* `billingAddress` (BillingAddress | dict): The customer's billing address, with `line1`, `line2`, `city`, `state`, `postalCode` and `country`. `country` (ISO 3166-1 alpha-2) is required when an address is sent. Example: `{"line1": "1 Main St", "city": "Austin", "state": "TX", "postalCode": "78701", "country": "US"}`.
 
 
 **Returns:**
@@ -303,6 +333,7 @@ An instance of `CustomerResponse` (Pydantic model), representing the **updated**
 * `email` (str): The customer's email.
 * `details` ([Dict[str, Any]]): Any server-added details about the customer (typically read-only).
 * `metadata` ([Dict[str, Any]]): The metadata associated with the customer.
+* `billingAddress` (BillingAddress): The customer's billing address, when one is stored.
 * `createdOn` (string) : ISO 8601 timestamp of when the customer was created.
 * `modifiedOn` (string) : ISO 8601 timestamp of when the customer was last modified.
 
@@ -362,7 +393,7 @@ print(f"Checkout Session URL: {response.checkoutUrl}")
 
 * `planIdentifier` (str): The identifier of the specific plan the customer is checking out with. planIdentifier is mandatory.
 
-* `successUrl` (str): The URL to which the user will be redirected after a successful checkout.
+* `successUrl` (str): The URL to which the user will be redirected after a successful checkout. Required unless `uiMode` is `"embedded"`.
 
 * `chargePeriod` (str | ChargePeriod): Required. The billing cycle for the subscription. You can use the `ChargePeriod` enum (e.g., `ChargePeriod.MONTHLY`) or a raw string. Must be one of:
 
@@ -411,14 +442,43 @@ print(f"Checkout Session URL: {response.checkoutUrl}")
         * `"INCLUSIVE"` — Tax is included in the custom amount.
         * `"EXCLUSIVE"` — Tax is added on top of the custom amount.
 
+    * `uiMode` (str | CheckoutUiMode): How the checkout is presented. `"hosted"` (the default) sends the customer to the Kelviq checkout page. `"embedded"` is for a checkout shown inside your own page, which can finish there, so `successUrl` becomes optional. Embedded mode is only supported for products that use Kelviq checkout.
+
+    * `cancelUrl` (str): The URL to which the user will be redirected if they cancel the payment.
+
     * `discountsEnabled` (bool): Whether the discount/coupon code field is shown on the checkout page. Defaults to `True`.
+
+    * `discountCode` (str): A discount code to pre-apply to the session. The request fails if the code is not active or not valid for the selected plan.
+
+    * `email` (str): The email address to pre-fill on the checkout page. Set `lockEmail` to `True` to stop the customer changing it.
 
     * `lockEmail` (bool): When `True`, the email field is pre-filled and locked so the customer cannot change it. Defaults to `False`.
 
     * `defaultBillingCountry` (str): ISO 3166-1 alpha-2 country code (e.g. `"US"`, `"GB"`) used to pre-fill the billing address country on the checkout page.
 
+    * `plansEnabled` (List[str] | str): The plan identifiers to show on the checkout page, as a list or a comma-separated string. Example: `["plan-pro-monthly", "plan-pro-yearly"]`.
+
+    * `billingPeriodsEnabled` (List[str] | str): The billing periods to show and allow on the checkout page, as a list or a comma-separated string. Example: `["MONTHLY", "YEARLY"]`.
+
+    * `customFields` (List[str]): Custom field identifiers to collect from the customer during checkout. Unknown or archived identifiers are ignored.
+
+    * `customization` (dict): Overrides the look of this session with the same settings as Checkout design (`branding`, `theme`, `visibility`). It is merged over your Checkout design settings, so send only the keys you want to change. See [Customize a checkout session](/checkout/customize-a-checkout-session).
+
     * `metadata` (dict): Arbitrary key-value pairs to attach to the checkout session. The keys are preserved exactly as supplied and the object is returned unchanged on the `checkout.completed` webhook's `metadata` field. Example: `{"order_ref": "ABC-123", "source": "pricing_page"}`.
 
+
+To create a session for a checkout embedded in your own page, set `uiMode` and leave out `successUrl`:
+
+```python
+from kelviq_sdk import CheckoutUiMode
+
+response = client.checkout.create_session(
+    planIdentifier="plan-pro-monthly",
+    chargePeriod="MONTHLY",
+    customerId="cust_789",
+    uiMode=CheckoutUiMode.EMBEDDED,
+)
+```
 
 **Returns**:
 
@@ -922,6 +982,7 @@ for subscription in page.results:
 
 * `page` (int): Page number to retrieve.
 * `page_size` (int): Number of subscriptions to return per page.
+* `status` (str | List[str]): Only return subscriptions in these statuses, for example `["active", "trialing"]`. Without it the list holds each customer's current subscriptions; with it, ended and superseded subscriptions in the given statuses are returned too.
 * `modifiedOnAfter` (str): Only return subscriptions modified on or after this ISO 8601 timestamp.
 * `modifiedOnBefore` (str): Only return subscriptions modified on or before this ISO 8601 timestamp.
 
@@ -993,6 +1054,14 @@ print(subscription.id, subscription.status)
 
 A `SubscriptionData` model. A missing subscription raises `NotFoundError`.
 
+Alongside the fields shown above, a `SubscriptionData` model carries:
+
+* `isCustomPricing` : Whether the subscription was created with a custom currency or amount.
+* `pausedAt`, `pauseResumesAt` : Set while the subscription is paused. `pauseResumesAt` is empty for a pause with no end date.
+* `canceledAt`, `cancellationReason`, `cancellationFeedback`, `cancellationComment` : When and why the subscription was cancelled. All empty on a subscription that has not been cancelled.
+* `createdOn`, `modifiedOn` : ISO 8601 timestamps of the subscription record.
+* `discount` : The discount in force and what it does to the price over time (`code`, `label`, `percentageOff`, `amountOff`, `duration`, `billingCycles` and more), or `None` when there is none. Returned by `retrieve` only; list rows do not include it.
+
 ### Create a subscription
 
 Creates a subscription directly for a customer without requiring a checkout session.
@@ -1038,8 +1107,11 @@ print(subscription.id, subscription.status)
 **Optional Parameters:**
 
 * `successUrl` (str): URL to redirect to after successful subscription creation.
+* `cancelUrl` (str): URL to redirect to if the customer cancels a payment that needs their action.
 * `features` (List[Dict[str, Any]]): Feature identifiers and requested quantities.
 * `ipAddress` (str): Customer IP address used for location-based pricing.
+* `trialPeriod` (int): Number of trial days. Must be at least `1`; overrides the plan's trial period.
+* `currencyCode` (str): Currency to bill in (for example `"USD"`), instead of the one resolved for the customer.
 
 **Returns:**
 
@@ -1184,7 +1256,9 @@ Required parameters are `subscriptionId`, `planIdentifier`, and `chargePeriod`. 
 try:
     response = client.subscriptions.cancel(
         subscriptionId="78058918-9746-4280-9b9b-1bd5115eec6e",
-        cancellationType="CURRENT_PERIOD_ENDS" # Or "IMMEDIATE", "SPECIFIC_DATE"
+        cancellationType="CURRENT_PERIOD_ENDS", # Or "IMMEDIATE", "SPECIFIC_DATE"
+        cancellationFeedback="TOO_EXPENSIVE",
+        cancellationComment="Moving to a cheaper tool",
         # cancellationDate="2025-12-31" # Required if cancellationType is "SPECIFIC_DATE"
     )
     print(response.message)
@@ -1227,6 +1301,14 @@ except Exception as e:
     * `"SPECIFIC_DATE"` / `CancellationType.SPECIFIC_DATE`: The subscription will be cancelled on the specified `cancellationDate`.
 
 * `cancellationDate` (str): The specific date for cancellation if `cancellationType` is `"SPECIFIC_DATE"`. Must be in `YYYY-MM-DD` format. This parameter is **required** if `cancellationType` is `"SPECIFIC_DATE"`.
+
+**Optional Parameters**:
+
+* `cancellationFeedback` (str | CancellationFeedback): Why the customer cancelled. One of `TOO_EXPENSIVE`, `MISSING_FEATURES`, `SWITCHED_SERVICE`, `UNUSED`, `CUSTOMER_SERVICE`, `LOW_QUALITY`, `TOO_COMPLEX` or `OTHER`. You can pass the `CancellationFeedback` enum or a raw string.
+
+* `cancellationComment` (str): A free-text note stored with the cancellation.
+
+Both are returned on the subscription afterwards.
 
 **Returns**:
 
@@ -1294,6 +1376,97 @@ An instance of `CancelScheduledUpdateResponse`, which includes:
 The call fails if the subscription isn't scheduled to cancel or has already ended. A subscription that has ended can't be restored, so create a new one instead.
 
 
+### Pause a subscription
+
+Pausing stops both billing and access. Invoices raised during the pause are voided, and the subscription's entitlements are switched off until it resumes.
+
+**Synchronous**:
+
+```python
+paused = client.subscriptions.pause(
+    subscriptionId="78058918-9746-4280-9b9b-1bd5115eec6e",
+    pauseMonths=2,
+)
+print(paused.status, paused.resumesAt)
+```
+
+**Asynchronous**:
+
+```python
+paused = await async_client.subscriptions.pause(
+    subscriptionId="78058918-9746-4280-9b9b-1bd5115eec6e",
+    pauseMonths=2,
+)
+```
+
+<Accordion title="Response">
+
+  ```json
+   {
+      "message": "Subscription paused successfully",
+      "subscriptionId": "78058918-9746-4280-9b9b-1bd5115eec6e",
+      "status": "paused",
+      "pausedAt": "2026-12-07T10:00:00Z",
+      "resumesAt": "2027-02-01T00:00:00Z"
+   }
+  ```
+</Accordion>
+
+**Required Parameters**:
+
+* `subscriptionId` (str): The unique identifier of the subscription to pause.
+
+**Optional Parameters**:
+
+* `pauseMonths` (int): How long to pause for, in months (1 to 12). The resume date is aligned to the end of a billing period, so the pause must be at least one billing period long.
+
+* `resumesAt` (str): An explicit resume date in `YYYY-MM-DD` format, in the future. Cannot be combined with `pauseMonths`.
+
+Pass neither to pause until you call `resume`.
+
+### Resume a subscription
+
+Restores billing and access on a paused subscription.
+
+**Synchronous**:
+
+```python
+resumed = client.subscriptions.resume(
+    subscriptionId="78058918-9746-4280-9b9b-1bd5115eec6e",
+    billingBehavior="KEEP_BILLING_DAY",
+)
+print(resumed.status, resumed.billingPeriodEndTime)
+```
+
+**Asynchronous**:
+
+```python
+resumed = await async_client.subscriptions.resume(
+    subscriptionId="78058918-9746-4280-9b9b-1bd5115eec6e",
+)
+```
+
+<Accordion title="Response">
+
+  ```json
+   {
+      "message": "Subscription resumed successfully",
+      "subscriptionId": "78058918-9746-4280-9b9b-1bd5115eec6e",
+      "status": "active",
+      "billingPeriodEndTime": "2027-01-01T00:00:00Z"
+   }
+  ```
+</Accordion>
+
+**Required Parameters**:
+
+* `subscriptionId` (str): The unique identifier of the paused subscription.
+
+**Optional Parameters**:
+
+* `billingBehavior` (str): When billing restarts. `"RESET_BILLING_CYCLE"` invoices a full period on the resume date and moves the billing day. `"KEEP_BILLING_DAY"` waits for the original renewal day. Omit it to use your organization's setting. It is ignored when the customer resumes inside a period they already paid for, which is never invoiced again.
+
+
 
 ---
 
@@ -1330,9 +1503,9 @@ charge = await async_client.charges.create(
 )
 ```
 
-`planIdentifier`, `chargePeriod="ONE_TIME"`, and `customerId` are required. `customAmount` must be positive and requires `currencyCode`. `taxBehavior` accepts `INCLUSIVE` or `EXCLUSIVE` and defaults to `EXCLUSIVE` on the API. Optional fields also include `features` and `ipAddress`.
+`planIdentifier`, `chargePeriod="ONE_TIME"`, and `customerId` are required. `customAmount` must be positive and requires `currencyCode`. `taxBehavior` accepts `INCLUSIVE` or `EXCLUSIVE` and defaults to `EXCLUSIVE` on the API. Optional fields also include `features`, `ipAddress`, and `successUrl` and `cancelUrl`, which are where the customer is sent after a payment that needed their action succeeds or is cancelled.
 
-**Returns:** A `CreateChargeResponse` Pydantic model containing the charge record, amount, currency, status, product, plan, features, and customer details.
+**Returns:** A `CreateChargeResponse` Pydantic model containing the charge record, amount, currency, status, product, plan, features, and customer details. It also carries the plan's `files` and `links`, any `license` issued for the purchase, and `externalSubscriptionId`, `isCustomPricing`, `createdOn` and `modifiedOn`.
 
 ---
 
@@ -1599,8 +1772,26 @@ page = await async_client.transactions.list(status="success")
 * `end_date` : Include transactions created on or before this date. A date (`YYYY-MM-DD`) is inclusive of the whole UTC day; a datetime is an exclusive upper bound, so pass the next local midnight (`2026-07-02T00:00:00+05:30`) to get exactly one local day.
 * `page` : Page number to return.
 * `page_size` : Number of results per page. Defaults to 10, maximum 100.
+* `include_splits` : Set to `True` to add the revenue-split and affiliate-commission rows, which are left out by default.
 
 **Returns:** A `TransactionListResponse` Pydantic model with `count`, `next`, `previous`, and `results: List[TransactionResponse]`. Each transaction includes an itemized `morFeeBreakdown` (Merchant of Record fee components) when applicable — empty when no such fee applies.
+
+#### Revenue splits and affiliate commissions
+
+With `include_splits=True` the list also returns rows whose `transactionType` is `SPLIT_DEBIT`, `SPLIT_CREDIT`, `SPLIT_RETURN` or `SPLIT_CLAWBACK`. Two fields, both plain dictionaries, describe the sharing:
+
+* `splitDetails` : Set on `SPLIT_*` rows. Says whether your organization shared the sale or received a share of it (`role`: `merchant` or `recipient`), where the share came from (`source`: `SPLIT` or `AFFILIATE`), and which distribution it belongs to (`distributionId`, `splitName`, `affiliateCode`). `reversalId` and `kind` are set on `SPLIT_RETURN` and `SPLIT_CLAWBACK` rows.
+* `sharing` : Set on the `CHARGE` row of a shared sale. Holds `sharedUnits`, `returnedUnits` and `netAfterSharingUnits` in the currency's minor unit, a `takenBack` flag, and a `sources` list with one entry per split or commission.
+
+A recipient's fee on a share appears in `morFeeBreakdown` as a `split_fee` component, which has no `percentage`.
+
+```python
+page = client.transactions.list(include_splits=True)
+
+for transaction in page.results:
+    if transaction.splitDetails:
+        print(transaction.transactionType, transaction.splitDetails["role"], transaction.netPayout)
+```
 
 ### Retrieve a transaction
 

@@ -159,6 +159,30 @@ The `customers` module allows you to manage customer records within Kelviq. You 
 
 ---
 
+### List customers
+
+Returns a paginated list of customers, newest first.
+
+```typescript
+const page = await client.customers.list({
+  search: "acme",
+  page: 1,
+  pageSize: 20,
+});
+
+for (const customer of page.results) {
+  console.log(customer.customerId, customer.email);
+}
+```
+
+**Optional Parameters:**
+
+* `search` : Matches against the customer's name, email and customer ID.
+* `page` : Page number to return.
+* `pageSize` : Number of results per page.
+
+**Returns:** A `PaginatedCustomerResponse` with `count`, `next`, `previous`, and `results: CustomerResponse[]`.
+
 ### Creates a new customer
 
 ```typescript
@@ -166,7 +190,8 @@ const newCustomer = await client.customers.create({
     customerId: "unique-customer-id-789",
     email: "new.node.customer@example.com",
     name: "Node SDK User",
-    metadata: { source: "sdk_import", priority: "high" }
+    metadata: { source: "sdk_import", priority: "high" },
+    billingAddress: { line1: "1 Main St", city: "Austin", state: "TX", postalCode: "78701", country: "US" }
 });
 ```
 
@@ -197,6 +222,7 @@ const newCustomer = await client.customers.create({
 * `email` : The email address of the customer. Must be a valid email format.
 * `name` : The name of the customer.
 * `metadata` : An object of custom key-value pairs to store additional information about the customer.
+* `billingAddress` : The customer's billing address, an object with `line1`, `line2`, `city`, `state`, `postalCode` and `country`. `country` (ISO 3166-1 alpha-2) is required when an address is sent.
 
 
 **Returns:**
@@ -208,6 +234,7 @@ An instance of `CustomerResponse` (TypeScript Interface), representing the newly
 * `email` : The customer's email.
 * `details` : Any server-added details about the customer (typically read-only).
 * `metadata` : The metadata associated with the customer.
+* `billingAddress` : The customer's billing address, when one is stored.
 * `createdOn` : ISO 8601 timestamp of when the customer was created.
 * `modifiedOn` : ISO 8601 timestamp of when the customer was last modified.
 
@@ -257,6 +284,7 @@ const updatedCustomer = await client.customers.update({
 * `email` : The email address of the customer. Must be a valid email format.
 * `name` : The name of the customer.
 * `metadata` : An object of custom key-value pairs to store additional information about the customer.
+* `billingAddress` : The customer's billing address, an object with `line1`, `line2`, `city`, `state`, `postalCode` and `country`. `country` (ISO 3166-1 alpha-2) is required when an address is sent.
 
 
 **Returns:**
@@ -268,6 +296,7 @@ An instance of `CustomerResponse` (TypeScript Interface), representing the updat
 * `email` : The customer's email.
 * `details` : Any server-added details about the customer (typically read-only).
 * `metadata` : The metadata associated with the customer.
+* `billingAddress` : The customer's billing address, when one is stored.
 * `createdOn` : ISO 8601 timestamp of when the customer was created.
 * `modifiedOn` : ISO 8601 timestamp of when the customer was last modified.
 
@@ -310,7 +339,7 @@ const response = await client.checkout.createSession({
 
 * `planIdentifier` : The identifier of the specific plan the customer is checking out with. planIdentifier is mandatory.
 
-* `successUrl` : The URL to which the user will be redirected after a successful checkout.
+* `successUrl` : The URL to which the user will be redirected after a successful checkout. Required unless `uiMode` is `"embedded"`.
 
 * `chargePeriod` :  The billing cycle for the subscription. Must be one of:
 
@@ -359,14 +388,43 @@ const response = await client.checkout.createSession({
         * `"INCLUSIVE"` — Tax is included in the custom amount.
         * `"EXCLUSIVE"` — Tax is added on top of the custom amount.
 
+    * `uiMode` : How the checkout is presented. `"hosted"` (the default) sends the customer to the Kelviq checkout page. `"embedded"` is for a checkout shown inside your own page, which can finish there, so `successUrl` becomes optional. Embedded mode is only supported for products that use Kelviq checkout. The `CHECKOUT_UI_MODES` constant holds both values.
+
+    * `cancelUrl` : The URL to which the user will be redirected if they cancel the payment.
+
     * `discountsEnabled` : Whether the discount/coupon code field is shown on the checkout page. Defaults to `true`.
+
+    * `discountCode` : A discount code to pre-apply to the session. The request fails if the code is not active or not valid for the selected plan.
+
+    * `email` : The email address to pre-fill on the checkout page. Set `lockEmail` to `true` to stop the customer changing it.
 
     * `lockEmail` : When `true`, the email field is pre-filled and locked so the customer cannot change it. Defaults to `false`.
 
     * `defaultBillingCountry` : ISO 3166-1 alpha-2 country code (e.g. `"US"`, `"GB"`) used to pre-fill the billing address country on the checkout page.
 
+    * `plansEnabled` : The plan identifiers to show on the checkout page, as an array or a comma-separated string. Example: `["plan-pro-monthly", "plan-pro-yearly"]`.
+
+    * `billingPeriodsEnabled` : The billing periods to show and allow on the checkout page, as an array or a comma-separated string. Example: `["MONTHLY", "YEARLY"]`.
+
+    * `customFields` : An array of custom field identifiers to collect from the customer during checkout. Unknown or archived identifiers are ignored.
+
+    * `customization` : An object that overrides the look of this session with the same settings as Checkout design (`branding`, `theme`, `visibility`). It is merged over your Checkout design settings, so send only the keys you want to change. See [Customize a checkout session](/checkout/customize-a-checkout-session).
+
     * `metadata` : An object of arbitrary key-value pairs to attach to the checkout session. The keys are preserved exactly as supplied and the object is returned unchanged on the `checkout.completed` webhook's `metadata` field. Example: `{ "order_ref": "ABC-123", "source": "pricing_page" }`.
 
+
+To create a session for a checkout embedded in your own page, set `uiMode` and leave out `successUrl`:
+
+```typescript
+import { CHARGE_PERIOD_CHOICES, CHECKOUT_UI_MODES } from '@kelviq/node-sdk';
+
+const response = await client.checkout.createSession({
+  planIdentifier: "plan-pro-monthly",
+  chargePeriod: CHARGE_PERIOD_CHOICES.MONTHLY,
+  customerId: "cust_789",
+  uiMode: CHECKOUT_UI_MODES.EMBEDDED,
+});
+```
 
 **Returns**:
 
@@ -851,6 +909,7 @@ for (const subscription of page.results) {
 
 * `page` (number): Page number to retrieve.
 * `pageSize` (number): Number of subscriptions to return per page.
+* `status` (string | string[]): Only return subscriptions in these statuses, for example `["active", "trialing"]`. Without it the list holds each customer's current subscriptions; with it, ended and superseded subscriptions in the given statuses are returned too.
 * `modifiedOnAfter` (string): Only return subscriptions modified on or after this ISO 8601 timestamp.
 * `modifiedOnBefore` (string): Only return subscriptions modified on or before this ISO 8601 timestamp.
 
@@ -909,6 +968,14 @@ subscription.license?.forEach((license) =>
 
 A `SubscriptionData` object. A missing subscription throws `NotFoundError`.
 
+Alongside the fields shown above, a `SubscriptionData` object carries:
+
+* `isCustomPricing` : Whether the subscription was created with a custom currency or amount.
+* `pausedAt`, `pauseResumesAt` : Set while the subscription is paused. `pauseResumesAt` is empty for a pause with no end date.
+* `canceledAt`, `cancellationReason`, `cancellationFeedback`, `cancellationComment` : When and why the subscription was cancelled. All empty on a subscription that has not been cancelled.
+* `createdOn`, `modifiedOn` : ISO 8601 timestamps of the subscription record.
+* `discount` : The discount in force and what it does to the price over time (`code`, `label`, `percentageOff`, `amountOff`, `duration`, `billingCycles` and more), or `null` when there is none. Returned by `retrieve` only; list rows do not include it.
+
 ### Create a subscription
 
 Creates a subscription directly for a customer without requiring a checkout session.
@@ -937,8 +1004,11 @@ console.log(subscription.id, subscription.status);
 **Optional Parameters:**
 
 * `successUrl` (string): URL to redirect to after successful subscription creation.
+* `cancelUrl` (string): URL to redirect to if the customer cancels a payment that needs their action.
 * `features` (`FeatureListItem[]`): Feature identifiers and requested quantities.
 * `ipAddress` (string): Customer IP address used for location-based pricing.
+* `trialPeriod` (number): Number of trial days. Must be an integer of at least `1`; overrides the plan's trial period.
+* `currencyCode` (string): Currency to bill in (for example `"USD"`), instead of the one resolved for the customer.
 
 **Returns:**
 
@@ -1044,12 +1114,14 @@ Required parameters are `subscriptionId`, `planIdentifier`, and `chargePeriod`. 
 
 
 ```typescript
-import { CANCELLATION_TYPES } from '@kelviq/node-sdk';
+import { CANCELLATION_TYPES, CANCELLATION_FEEDBACK } from '@kelviq/node-sdk';
 
 try {
     const response = await client.subscriptions.cancel({
         subscriptionId: "sub_node_78058918",
-        cancellationType: CANCELLATION_TYPES.CURRENT_PERIOD_ENDS
+        cancellationType: CANCELLATION_TYPES.CURRENT_PERIOD_ENDS,
+        cancellationFeedback: CANCELLATION_FEEDBACK.TOO_EXPENSIVE,
+        cancellationComment: "Moving to a cheaper tool"
     });
 } catch (e) {
     console.error(`Error cancelling subscription: ${e}`);
@@ -1077,6 +1149,14 @@ try {
     * `"SPECIFIC_DATE"`: The subscription will be cancelled on the specified `cancellationDate`.
 
 * `cancellationDate` : The specific date for cancellation if `cancellationType` is `"SPECIFIC_DATE"`. Must be in `YYYY-MM-DD` format. This parameter is **required** if `cancellationType` is `"SPECIFIC_DATE"`.
+
+**Optional Parameters**:
+
+* `cancellationFeedback` : Why the customer cancelled. One of `TOO_EXPENSIVE`, `MISSING_FEATURES`, `SWITCHED_SERVICE`, `UNUSED`, `CUSTOMER_SERVICE`, `LOW_QUALITY`, `TOO_COMPLEX` or `OTHER`. The `CANCELLATION_FEEDBACK` constant holds these values.
+
+* `cancellationComment` : A free-text note stored with the cancellation.
+
+Both are returned on the subscription afterwards.
 
 **Returns**:
 
@@ -1129,6 +1209,78 @@ An instance of `CancelScheduledUpdateResponse`, which includes:
 The call fails if the subscription isn't scheduled to cancel or has already ended. A subscription that has ended can't be restored, so create a new one instead.
 
 
+### Pause a subscription
+
+Pausing stops both billing and access. Invoices raised during the pause are voided, and the subscription's entitlements are switched off until it resumes.
+
+```typescript
+const paused = await client.subscriptions.pause({
+    subscriptionId: "78058918-9746-4280-9b9b-1bd5115eec6e",
+    pauseMonths: 2
+});
+console.log(paused.status, paused.resumesAt);
+```
+
+<Accordion title="Response">
+
+  ```json
+   {
+      "message": "Subscription paused successfully",
+      "subscriptionId": "78058918-9746-4280-9b9b-1bd5115eec6e",
+      "status": "paused",
+      "pausedAt": "2026-12-07T10:00:00Z",
+      "resumesAt": "2027-02-01T00:00:00Z"
+   }
+  ```
+</Accordion>
+
+**Required Parameters**:
+
+* `subscriptionId` : The unique identifier of the subscription to pause.
+
+**Optional Parameters**:
+
+* `pauseMonths` : How long to pause for, in months (1 to 12). The resume date is aligned to the end of a billing period, so the pause must be at least one billing period long.
+
+* `resumesAt` : An explicit resume date in `YYYY-MM-DD` format, in the future. Cannot be combined with `pauseMonths`.
+
+Pass neither to pause until you call `resume`.
+
+### Resume a subscription
+
+Restores billing and access on a paused subscription.
+
+```typescript
+import { RESUME_BILLING_BEHAVIORS } from '@kelviq/node-sdk';
+
+const resumed = await client.subscriptions.resume({
+    subscriptionId: "78058918-9746-4280-9b9b-1bd5115eec6e",
+    billingBehavior: RESUME_BILLING_BEHAVIORS.KEEP_BILLING_DAY
+});
+console.log(resumed.status, resumed.billingPeriodEndTime);
+```
+
+<Accordion title="Response">
+
+  ```json
+   {
+      "message": "Subscription resumed successfully",
+      "subscriptionId": "78058918-9746-4280-9b9b-1bd5115eec6e",
+      "status": "active",
+      "billingPeriodEndTime": "2027-01-01T00:00:00Z"
+   }
+  ```
+</Accordion>
+
+**Required Parameters**:
+
+* `subscriptionId` : The unique identifier of the paused subscription.
+
+**Optional Parameters**:
+
+* `billingBehavior` : When billing restarts. `"RESET_BILLING_CYCLE"` invoices a full period on the resume date and moves the billing day. `"KEEP_BILLING_DAY"` waits for the original renewal day. Omit it to use your organization's setting. It is ignored when the customer resumes inside a period they already paid for, which is never invoiced again.
+
+
 ---
 
 ## Charges
@@ -1149,9 +1301,9 @@ const charge = await client.charges.create({
 console.log(charge.id, charge.status, charge.amount);
 ```
 
-`planIdentifier`, `chargePeriod: "ONE_TIME"`, and `customerId` are required. `customAmount` must be positive and requires `currencyCode`. `taxBehavior` accepts `INCLUSIVE` or `EXCLUSIVE` and defaults to `EXCLUSIVE` on the API. Optional fields also include `features` and `ipAddress`.
+`planIdentifier`, `chargePeriod: "ONE_TIME"`, and `customerId` are required. `customAmount` must be positive and requires `currencyCode`. `taxBehavior` accepts `INCLUSIVE` or `EXCLUSIVE` and defaults to `EXCLUSIVE` on the API. Optional fields also include `features`, `ipAddress`, and `successUrl` and `cancelUrl`, which are where the customer is sent after a payment that needed their action succeeds or is cancelled.
 
-**Returns:** A `CreateChargeResponse` containing the charge record, amount, currency, status, product, plan, features, and customer details.
+**Returns:** A `CreateChargeResponse` containing the charge record, amount, currency, status, product, plan, features, and customer details. It also carries the plan's `files` and `links`, any `license` issued for the purchase, and `externalSubscriptionId`, `isCustomPricing`, `createdOn` and `modifiedOn`.
 
 ---
 
@@ -1380,8 +1532,28 @@ console.log(page.results[0].amountTotal, page.results[0].morFeeBreakdown);
 * `endDate` : Include transactions created on or before this date. A date (`YYYY-MM-DD`) is inclusive of the whole UTC day; a datetime is an exclusive upper bound, so pass the next local midnight (`2026-07-02T00:00:00+05:30`) to get exactly one local day.
 * `page` : Page number to return.
 * `pageSize` : Number of results per page. Defaults to 10, maximum 100.
+* `includeSplits` : Set to `true` to add the revenue-split and affiliate-commission rows, which are left out by default.
 
 **Returns:** A `TransactionListResponse` (TypeScript Interface) with `count`, `next`, `previous`, and `results: TransactionResponse[]`. Each transaction includes an itemized `morFeeBreakdown` (Merchant of Record fee components) when applicable — empty when no such fee applies.
+
+#### Revenue splits and affiliate commissions
+
+With `includeSplits: true` the list also returns rows whose `transactionType` is `SPLIT_DEBIT`, `SPLIT_CREDIT`, `SPLIT_RETURN` or `SPLIT_CLAWBACK`. Two fields describe the sharing:
+
+* `splitDetails` : Set on `SPLIT_*` rows. Says whether your organization shared the sale or received a share of it (`role`: `merchant` or `recipient`), where the share came from (`source`: `SPLIT` or `AFFILIATE`), and which distribution it belongs to (`distributionId`, `splitName`, `affiliateCode`). `reversalId` and `kind` are set on `SPLIT_RETURN` and `SPLIT_CLAWBACK` rows.
+* `sharing` : Set on the `CHARGE` row of a shared sale. Holds `sharedUnits`, `returnedUnits` and `netAfterSharingUnits` in the currency's minor unit, a `takenBack` flag, and a `sources` array with one entry per split or commission.
+
+A recipient's fee on a share appears in `morFeeBreakdown` as a `split_fee` component, which has no `percentage`.
+
+```typescript
+const page = await client.transactions.list({ includeSplits: true });
+
+for (const transaction of page.results) {
+  if (transaction.splitDetails) {
+    console.log(transaction.transactionType, transaction.splitDetails.role, transaction.netPayout);
+  }
+}
+```
 
 ### Retrieve a transaction
 
