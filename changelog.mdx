@@ -77,11 +77,34 @@ Version 3.0.0 brings the SDK in line with what the API already accepts and retur
 - Subscriptions return `isCustomPricing`, `canceledAt`, `cancellationReason`, `cancellationFeedback`, `cancellationComment`, `createdOn`, `modifiedOn`, `pausedAt`, `pauseResumesAt` and, on retrieve, `discount`.
 - `customers.create()` and `customers.update()` accept `billingAddress`, and `customers.list()` accepts `search`.
 - `charges.create()` accepts `successUrl` and `cancelUrl`, and returns the plan's `files` and `links` and any `license` issued.
-- Fixed `subscriptions.pause()` and `subscriptions.resume()` on the async client, which failed before.\n
+- Fixed `subscriptions.pause()` and `subscriptions.resume()` on the async client, which failed before.
+
 ### Deprecated
 
 - `startDateAfter` and `startDateBefore` on `subscriptions.list()`. The API ignores them; use `modifiedOnAfter` and `modifiedOnBefore`. Passing either now emits a `DeprecationWarning`.
 
+</Update>
+
+<Update label="js-checkout v1.2.0" description="December 7, 2026" tags={["JS SDK"]}>
+
+### New Features
+
+#### Embed a static checkout link
+
+`@kelviq/js-checkout` 1.2.0 accepts a [static checkout link](/checkout/static-checkout-url) in `open()` and `embed()`, as well as a checkout session URL. You can now show checkout as an overlay or inline on your own page without a backend call.
+
+```js
+Kelviq.open({
+  url: 'https://www.kelviq.com/buy/{PRODUCT_UUID}/?plan_identifier=pro&charge_period=MONTHLY',
+  onSuccess: (order) => console.log('Paid', order.orderId),
+});
+```
+
+- Without `success_url` on the link, the checkout finishes inside your page and `onSuccess` fires.
+- Sandbox links (`https://www.kelviq.com/sandbox/buy/…`) work the same way.
+- The `@1` script tag picks up the new version. With npm, run `npm install @kelviq/js-checkout@latest`.
+
+Read [Embed checkout on your site](/checkout/embed-checkout).
 </Update>
 
 <Update label="v1.34" description="December 7, 2026" tags={["API","Node SDK","Python SDK"]}>

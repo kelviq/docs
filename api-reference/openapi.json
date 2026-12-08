@@ -369,7 +369,6 @@
         "type": "object",
         "required": [
           "planIdentifier",
-          "successUrl",
           "chargePeriod"
         ],
         "properties": {
@@ -381,8 +380,18 @@
           "successUrl": {
             "type": "string",
             "format": "url",
-            "description": "The URL to which the user will be redirected after a successful checkout.",
+            "description": "The URL to which the user will be redirected after a successful checkout. Required when `uiMode` is `hosted` (the default); optional when `uiMode` is `embedded`.",
             "example": "https://kelviq.com/checkout/success"
+          },
+          "uiMode": {
+            "type": "string",
+            "enum": [
+              "hosted",
+              "embedded"
+            ],
+            "default": "hosted",
+            "description": "How the checkout is presented. `hosted` sends the customer to the Kelviq checkout page and needs a `successUrl`. `embedded` is for a checkout shown inside your own page, which can finish there, so `successUrl` is optional. `embedded` is only supported for products that use Kelviq checkout.",
+            "example": "hosted"
           },
           "chargePeriod": {
             "type": "string",
@@ -872,6 +881,18 @@
               "recurrenceType": {
                 "type": "string",
                 "nullable": true
+              },
+              "pausedAt": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "description": "When the subscription was paused; null if it is not paused."
+              },
+              "pauseResumesAt": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "description": "When a paused subscription is scheduled to resume."
               }
             }
           }
@@ -1260,6 +1281,11 @@
             "description": "The unique identifier of the created subscription.",
             "example": "520ca8a5-9fc0-4d6a-bc7a-2ba331595441"
           },
+          "externalSubscriptionId": {
+            "type": "string",
+            "nullable": true,
+            "description": "The subscription's ID at the payment provider."
+          },
           "startDate": {
             "type": "string",
             "format": "date",
@@ -1356,6 +1382,32 @@
             "description": "The customer identifier associated with this subscription.",
             "example": "geojacob"
           },
+          "isCustomPricing": {
+            "type": "boolean",
+            "description": "Whether this record uses a custom price instead of the plan's configured price."
+          },
+          "billingType": {
+            "type": "string",
+            "enum": [
+              "SUBSCRIPTION",
+              "ONE_TIME"
+            ]
+          },
+          "recurrenceUnit": {
+            "type": "integer",
+            "nullable": true
+          },
+          "recurrenceType": {
+            "type": "string",
+            "nullable": true
+          },
+          "nextInvoiceDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the next invoice will be issued.",
+            "example": "2026-08-28T10:46:34Z"
+          },
           "files": {
             "type": "array",
             "description": "Downloadable files attached to the subscription's plan.",
@@ -1376,6 +1428,64 @@
             "items": {
               "$ref": "#/components/schemas/SubscriptionLicense"
             }
+          },
+          "canceledAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When cancellation was recorded. This can be set before `endDate` when cancellation is scheduled for a future date."
+          },
+          "cancellationReason": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "CANCELLED_BY_CUSTOMER",
+              "CANCELLED_BY_MERCHANT",
+              "CANCELLED_BY_PROVIDER"
+            ],
+            "description": "Who initiated the cancellation."
+          },
+          "cancellationFeedback": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "TOO_EXPENSIVE",
+              "MISSING_FEATURES",
+              "SWITCHED_SERVICE",
+              "UNUSED",
+              "CUSTOMER_SERVICE",
+              "LOW_QUALITY",
+              "TOO_COMPLEX",
+              "OTHER"
+            ],
+            "description": "Structured feedback supplied at cancellation."
+          },
+          "cancellationComment": {
+            "type": "string",
+            "nullable": true,
+            "description": "Optional free-form cancellation comment."
+          },
+          "pausedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the subscription was paused; null if it is not paused."
+          },
+          "pauseResumesAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When a paused subscription is scheduled to resume."
+          },
+          "createdOn": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2025-07-28T10:31:12Z"
+          },
+          "modifiedOn": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-08-01T10:15:00Z"
           }
         }
       },
@@ -1475,6 +1585,11 @@
             "description": "The unique identifier of the created charge record.",
             "example": "7c2f3a91-2d4e-4a8b-9b1c-6f0a2e5d9c11"
           },
+          "externalSubscriptionId": {
+            "type": "string",
+            "nullable": true,
+            "description": "The subscription's ID at the payment provider."
+          },
           "startDate": {
             "type": "string",
             "format": "date",
@@ -1573,10 +1688,108 @@
             "description": "The customer identifier associated with this payment.",
             "example": "geojacob"
           },
+          "isCustomPricing": {
+            "type": "boolean",
+            "description": "Whether this record uses a custom price instead of the plan's configured price."
+          },
           "billingType": {
             "type": "string",
             "description": "The billing type of the record.",
             "example": "ONE_TIME"
+          },
+          "recurrenceUnit": {
+            "type": "integer",
+            "nullable": true
+          },
+          "recurrenceType": {
+            "type": "string",
+            "nullable": true
+          },
+          "nextInvoiceDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the next invoice will be issued.",
+            "example": "2026-08-28T10:46:34Z"
+          },
+          "files": {
+            "type": "array",
+            "description": "Downloadable files attached to the plan.",
+            "items": {
+              "$ref": "#/components/schemas/PlanFile"
+            }
+          },
+          "links": {
+            "type": "array",
+            "description": "External links attached to the plan.",
+            "items": {
+              "$ref": "#/components/schemas/PlanLink"
+            }
+          },
+          "license": {
+            "type": "array",
+            "description": "Issued licenses associated with the purchase.",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionLicense"
+            }
+          },
+          "canceledAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When cancellation was recorded. This can be set before `endDate` when cancellation is scheduled for a future date."
+          },
+          "cancellationReason": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "CANCELLED_BY_CUSTOMER",
+              "CANCELLED_BY_MERCHANT",
+              "CANCELLED_BY_PROVIDER"
+            ],
+            "description": "Who initiated the cancellation."
+          },
+          "cancellationFeedback": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "TOO_EXPENSIVE",
+              "MISSING_FEATURES",
+              "SWITCHED_SERVICE",
+              "UNUSED",
+              "CUSTOMER_SERVICE",
+              "LOW_QUALITY",
+              "TOO_COMPLEX",
+              "OTHER"
+            ],
+            "description": "Structured feedback supplied at cancellation."
+          },
+          "cancellationComment": {
+            "type": "string",
+            "nullable": true,
+            "description": "Optional free-form cancellation comment."
+          },
+          "pausedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the subscription was paused; null if it is not paused."
+          },
+          "pauseResumesAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When a paused subscription is scheduled to resume."
+          },
+          "createdOn": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2025-07-28T10:31:12Z"
+          },
+          "modifiedOn": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-08-01T10:15:00Z"
           }
         }
       },
@@ -1652,6 +1865,11 @@
               "DELTA"
             ],
             "example": "SET"
+          },
+          "resourceId": {
+            "type": "string",
+            "description": "The `resourceId` sent in the request. Present only when one was sent.",
+            "example": "workspace_42"
           },
           "orgId": {
             "type": "string",
@@ -4006,7 +4224,7 @@
           }
         }
       },
-      "CatalogPlan": {
+      "CatalogPlanBase": {
         "type": "object",
         "description": "A versioned plan attached to a product. Updates create new versions; only the published version is `is_latest=true`.",
         "properties": {
@@ -4072,11 +4290,6 @@
             "type": "boolean",
             "example": true
           },
-          "isImported": {
-            "type": "boolean",
-            "readOnly": true,
-            "example": false
-          },
           "countries": {
             "type": "array",
             "readOnly": true,
@@ -4110,6 +4323,23 @@
             "example": 1
           }
         }
+      },
+      "CatalogPlan": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CatalogPlanBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "isImported": {
+                "type": "boolean",
+                "readOnly": true,
+                "example": false
+              }
+            }
+          }
+        ]
       },
       "PlanCreateRequest": {
         "type": "object",
@@ -5138,14 +5368,16 @@
               "international_fee",
               "subscription_fee",
               "conversion_fee",
-              "fee_adjustment"
+              "fee_adjustment",
+              "split_fee"
             ],
+            "description": "`split_fee` is the fee on a revenue-split or affiliate-commission row (`transactionType` `SPLIT_*`).",
             "example": "base_fee"
           },
           "percentage": {
             "type": "string",
             "nullable": true,
-            "description": "Percentage rate applied for this component. `null` for fixed fees and the `fee_adjustment` component.",
+            "description": "Percentage rate applied for this component. `null` for fixed fees and the `fee_adjustment` component. Not present on a `split_fee` component.",
             "example": "2.9"
           },
           "valueUnits": {
@@ -5162,7 +5394,6 @@
         },
         "required": [
           "name",
-          "percentage",
           "valueUnits",
           "currency"
         ]
@@ -5178,7 +5409,7 @@
           },
           "order": {
             "type": "object",
-            "description": "The complete serialized order associated with the transaction.",
+            "description": "The complete serialized order associated with the transaction. On a `SPLIT_*` row received as a split recipient or affiliate, the order belongs to the merchant and only its `id` is returned.",
             "additionalProperties": true
           },
           "createdOn": {
@@ -5259,8 +5490,13 @@
               "CHARGEBACK_REVERSAL",
               "CREDIT",
               "PAYOUT",
-              "ADJUSTMENT"
+              "ADJUSTMENT",
+              "SPLIT_DEBIT",
+              "SPLIT_CREDIT",
+              "SPLIT_RETURN",
+              "SPLIT_CLAWBACK"
             ],
+            "description": "The `SPLIT_*` types are revenue-split and affiliate-commission rows: `SPLIT_DEBIT` debits the merchant for what a sale shared out, `SPLIT_CREDIT` credits a recipient, `SPLIT_CLAWBACK` takes a share back from a recipient after a refund or lost dispute, and `SPLIT_RETURN` hands that amount back to the merchant. The list returns them only when called with `include_splits=true`.",
             "example": "CHARGE"
           },
           "paymentMethodType": {
@@ -5286,6 +5522,149 @@
             "type": "string",
             "nullable": true,
             "example": "4242"
+          },
+          "splitDetails": {
+            "type": "object",
+            "nullable": true,
+            "description": "On `SPLIT_*` rows: the distribution the row belongs to and the organization's role in it. `null` on every other row.",
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": [
+                  "merchant",
+                  "recipient"
+                ],
+                "description": "Whether the organization shared the sale or received a share of it.",
+                "example": "recipient"
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "SPLIT",
+                  "AFFILIATE"
+                ],
+                "example": "SPLIT"
+              },
+              "distributionId": {
+                "type": "string",
+                "format": "uuid",
+                "nullable": true
+              },
+              "reversalId": {
+                "type": "string",
+                "format": "uuid",
+                "nullable": true,
+                "description": "Set on `SPLIT_RETURN` and `SPLIT_CLAWBACK` rows."
+              },
+              "kind": {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  "REFUND",
+                  "CHARGEBACK",
+                  "CHARGEBACK_REVERSAL"
+                ],
+                "description": "What caused the reversal. Set on `SPLIT_RETURN` and `SPLIT_CLAWBACK` rows."
+              },
+              "merchantOrganizationId": {
+                "nullable": true,
+                "description": "The organization that made the sale."
+              },
+              "splitId": {
+                "type": "string",
+                "nullable": true
+              },
+              "splitName": {
+                "type": "string",
+                "nullable": true,
+                "example": "Course co-authors"
+              },
+              "affiliateId": {
+                "type": "string",
+                "nullable": true
+              },
+              "affiliateCode": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          },
+          "sharing": {
+            "type": "object",
+            "nullable": true,
+            "description": "On `CHARGE` rows of a sale that was shared through a revenue split or an affiliate commission: what was shared and what is left. `null` on every other row. Returned whether or not `include_splits` is set.",
+            "properties": {
+              "label": {
+                "type": "string",
+                "enum": [
+                  "SPLIT",
+                  "AFFILIATE",
+                  "AFFILIATE_AND_SPLIT"
+                ],
+                "example": "SPLIT"
+              },
+              "sharedUnits": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Total shared out of the sale, fees included, in the currency's minor unit.",
+                "example": 2000
+              },
+              "returnedUnits": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Amount handed back by refunds or lost disputes, in the currency's minor unit.",
+                "example": 0
+              },
+              "netAfterSharingUnits": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Net payout less what was shared, plus what was returned, in the currency's minor unit.",
+                "example": 7600
+              },
+              "takenBack": {
+                "type": "boolean",
+                "description": "Whether any shared amount has been returned.",
+                "example": false
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "SPLIT",
+                        "AFFILIATE"
+                      ],
+                      "example": "SPLIT"
+                    },
+                    "distributionId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "splitName": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "affiliateCode": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "sharedUnits": {
+                      "type": "integer",
+                      "format": "int64",
+                      "example": 2000
+                    },
+                    "feeUnits": {
+                      "type": "integer",
+                      "format": "int64",
+                      "example": 40
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       },
@@ -5680,68 +6059,81 @@
           },
           "paymentMethod": {
             "$ref": "#/components/schemas/OrderPaymentMethod"
+          }
+        }
+      },
+      "OrderDetailResponse": {
+        "description": "An order as returned by the retrieve endpoint: every field of a list row, plus `discount`.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OrderResponse"
           },
-          "discount": {
+          {
             "type": "object",
-            "nullable": true,
-            "additionalProperties": true,
-            "description": "The discount in force and what it does to the price over time; null when there is none. Returned on the detail endpoint only, not on list rows.",
             "properties": {
-              "code": {
-                "type": "string",
-                "example": "WELCOME20"
-              },
-              "name": {
-                "type": "string",
-                "example": "Welcome offer"
-              },
-              "label": {
-                "type": "string",
-                "description": "Short display label, e.g. `20% off`.",
-                "example": "20% off"
-              },
-              "discountType": {
-                "type": "string",
-                "example": "PERCENTAGE"
-              },
-              "percentageOff": {
-                "type": "integer",
+              "discount": {
+                "type": "object",
                 "nullable": true,
-                "example": 20
-              },
-              "amountOff": {
-                "type": "string",
-                "nullable": true,
-                "example": null
-              },
-              "duration": {
-                "type": "string",
-                "example": "REPEATING"
-              },
-              "durationInMonths": {
-                "type": "integer",
-                "nullable": true,
-                "example": 3
-              },
-              "billingCycles": {
-                "type": "integer",
-                "nullable": true,
-                "description": "Number of payments the discount applies to.",
-                "example": 3
-              },
-              "durationText": {
-                "type": "string",
-                "description": "Human-readable duration; null for a one-time purchase.",
-                "nullable": true
-              },
-              "interval": {
-                "type": "string",
-                "nullable": true,
-                "example": "month"
+                "additionalProperties": true,
+                "description": "The discount in force and what it does to the price over time; null when there is none.",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "example": "WELCOME20"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Welcome offer"
+                  },
+                  "label": {
+                    "type": "string",
+                    "description": "Short display label, e.g. `20% off`.",
+                    "example": "20% off"
+                  },
+                  "discountType": {
+                    "type": "string",
+                    "example": "PERCENTAGE"
+                  },
+                  "percentageOff": {
+                    "type": "integer",
+                    "nullable": true,
+                    "example": 20
+                  },
+                  "amountOff": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": null
+                  },
+                  "duration": {
+                    "type": "string",
+                    "example": "REPEATING"
+                  },
+                  "durationInMonths": {
+                    "type": "integer",
+                    "nullable": true,
+                    "example": 3
+                  },
+                  "billingCycles": {
+                    "type": "integer",
+                    "nullable": true,
+                    "description": "Number of payments the discount applies to.",
+                    "example": 3
+                  },
+                  "durationText": {
+                    "type": "string",
+                    "description": "Human-readable duration; null for a one-time purchase.",
+                    "nullable": true
+                  },
+                  "interval": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "month"
+                  }
+                }
               }
             }
           }
-        }
+        ]
       },
       "OrderListResponse": {
         "type": "object",
@@ -8668,7 +9060,7 @@
           "Transactions"
         ],
         "summary": "List transactions",
-        "description": "Returns a paginated list of financial transactions for the authenticated organization, ordered newest first. Each transaction includes an itemized Merchant of Record fee breakdown when applicable.",
+        "description": "Returns a paginated list of financial transactions for the authenticated organization, ordered newest first. Each transaction includes an itemized Merchant of Record fee breakdown when applicable. Revenue-split and affiliate-commission rows (`transactionType` `SPLIT_*`) are left out unless `include_splits=true` is passed.",
         "operationId": "listTransactions",
         "x-mint": {
           "content": "<Info>Click the base URL in the API playground and select the **Sandbox** host for test data or the **Production** host for live data. Use credentials from the same environment.</Info>"
@@ -8716,6 +9108,16 @@
               "type": "string"
             },
             "example": "2026-07-02T00:00:00+05:30"
+          },
+          {
+            "name": "include_splits",
+            "in": "query",
+            "required": false,
+            "description": "Set to `true` to include revenue-split and affiliate-commission rows (`transactionType` `SPLIT_*`). They are left out by default.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
           },
           {
             "name": "page_size",
@@ -8959,7 +9361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/OrderResponse"
+                  "$ref": "#/components/schemas/OrderDetailResponse"
                 }
               }
             }
@@ -12005,7 +12407,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CatalogPlan"
+                  "$ref": "#/components/schemas/CatalogPlanBase"
                 }
               }
             }
@@ -12292,16 +12694,6 @@
           "schema": {
             "type": "string"
           }
-        },
-        {
-          "name": "version",
-          "in": "query",
-          "required": false,
-          "description": "Plan version to scope the listing to (GET only).",
-          "example": 2,
-          "schema": {
-            "type": "integer"
-          }
         }
       ],
       "get": {
@@ -12314,6 +12706,18 @@
         "x-mint": {
           "content": "<Info>Click the base URL in the API playground and select the **Sandbox** host for test data or the **Production** host for live data. Use credentials from the same environment.</Info>"
         },
+        "parameters": [
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "description": "Plan version to list entitlements for. Defaults to the latest version.",
+            "example": 2,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
         "security": [
           {
             "bearerAuth": []
