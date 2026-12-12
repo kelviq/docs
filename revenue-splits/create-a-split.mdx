@@ -1,0 +1,93 @@
+---
+title: 'Create a revenue split'
+description: 'Add recipients, activate the split, and manage it afterwards'
+---
+
+<Note>
+  Only organization owners can create or change a split.
+</Note>
+
+## Create a split
+
+<Frame>
+  <img src="/images/revenue-splits/create-split.webp" alt="The Create revenue split form with split details, which sales, recipients and a live summary" />
+</Frame>
+
+
+<Steps>
+  <Step title="Open Revenue splits">
+    Go to **Revenue splits** in the sidebar and click **Create split**.
+  </Step>
+
+  <Step title="Name the split">
+    **Name** is required, for example *Founders*. Recipients see the name and description when they are invited.
+  </Step>
+
+  <Step title="Choose which sales">
+    * **Every sale** shares all of your sales.
+    * **Every sale of one product** shares only that product's sales. Pick the product.
+  </Step>
+
+  <Step title="Add recipients (optional)">
+    Add up to 10 recipients. For each one, give an **email or organization ID** and a **share percent**.
+
+    * Shares can be from 1% to 100% and the total across pending and active recipients can't go over 100%.
+    * An **organization ID** invites that organization's owner, and only that organization can accept. You'll find the ID in the organization's settings.
+    * An **email** lets the invitee accept with whichever organization they are signed in to.
+    * You can't add your own organization.
+
+    You can also add recipients after creating the split.
+
+    <Frame>
+      <img src="/images/revenue-splits/add-recipient.webp" alt="The Add a recipient dialog with email or organization ID, display name and share" />
+    </Frame>
+  </Step>
+
+  <Step title="Choose refund behaviour">
+    **Take back shares on refunds** is on by default. When a sale is refunded, each recipient's share is reduced by the same proportion. The 2% fee is never returned.
+  </Step>
+
+  <Step title="Create the split">
+    The summary on the right shows what a $96 sale looks like. Click **Create split**. It starts as a **Draft**, and nothing is shared yet.
+  </Step>
+</Steps>
+
+## Activate the split
+
+A recipient gets an email. When at least one recipient has accepted, the **Activate** button on the split's page turns on. Click it to start sharing.
+
+<Warning>
+  Only sales from now on are shared. Sales made before you activate are never shared, and sales made while the split is paused are never shared either.
+</Warning>
+
+Only one split can be active for your whole organization, and one for each product.
+
+## Manage a split
+
+<Frame>
+  <img src="/images/revenue-splits/split-detail.webp" alt="A split page with share tiles, the recipients table and the sales shared table" />
+</Frame>
+
+On the split's page, the **Recipients** table shows each recipient's share, status, invite date and response date. Use the **⋯** menu on a row to edit the share or name, remove the recipient, or resend the invite.
+
+| Status | Meaning |
+| --- | --- |
+| Pending | Invited, hasn't responded. Nothing is shared with them. |
+| Accepted | Accepted and receiving their share. |
+| Declined | Turned down the invite. You can invite them again. |
+| Revoked | You withdrew a pending invite. |
+| Removed | You removed an active recipient. They get no share from the next sale. |
+
+| Action | Effect |
+| --- | --- |
+| Edit a share | Applies to future sales only. Past sales keep the share they used. |
+| Remove a recipient | No share from the next sale. Their past shares can still be reversed on refunds. |
+| Pause | Stops sharing. |
+| Resume | Sharing restarts from that moment. |
+| Archive | Stops sharing for good, withdraws open invites and keeps all history. An archived split can't be edited or reactivated. |
+
+The **Sales shared** table lists each shared sale with the sale net, the split fee, the amount shared, what you keep and its status. The page tiles show the percentage shared on each sale, the share waiting to be accepted and what you keep.
+
+## Refunds
+
+A refund, chargeback or won dispute is applied to every recipient in proportion, never by more than they received. A won dispute restores their shares. Splits with refunds turned off skip this, using the setting at the time of each sale.

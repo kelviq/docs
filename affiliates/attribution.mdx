@@ -1,0 +1,60 @@
+---
+title: 'How attribution works'
+description: 'How a sale is credited to an affiliate, how renewals and refunds are handled, and how long commission lasts'
+---
+
+## Two ways a sale is credited
+
+<CardGroup cols={2}>
+  <Card title="Coupon" icon="tag">
+    The customer types the affiliate's code at checkout. They get the discount and the sale is credited. This needs no cookies and no integration on your site.
+  </Card>
+  <Card title="Tracked link" icon="rocket">
+    The customer arrives through the affiliate's link, which stores the code for the attribution window. It works when the checkout can read it, or when your site passes the code into the checkout.
+  </Card>
+</CardGroup>
+
+If both are present, the **coupon wins**.
+
+### The tracked link
+
+Copy the link from the affiliate's page. It goes through Kelviq first, so the visit can be counted. When someone opens it, Kelviq:
+
+1. Records the click.
+2. Remembers the visitor, so repeat visits count as one **unique lead**.
+3. Stores the code for the attribution window (30 days by default).
+4. Sends the visitor to your program's website.
+
+Links only redirect to your program's own website. A suspended or revoked code still forwards the visitor, but is not tracked.
+
+### Passing the code to checkout
+
+If you create checkout sessions from your own backend, include the code in the session [metadata](/checkout/checkout-metadata) under `ref`, `affiliate_code` or `affiliateCode`. The sale is then credited to that affiliate even when no coupon is used.
+
+## When a sale is credited
+
+Only the **first paid order of a subscription** creates a referral. The referral is tied to the customer and the subscription and records the commission rate and end date at that moment.
+
+## Renewals
+
+Every later payment on the same subscription is credited through that referral, so renewals keep paying even after a one-time coupon has stopped applying.
+
+* **Lifetime:** commission is paid for as long as the subscription lives.
+* **A number of months:** commission is paid until that many months after the first purchase, then the referral ends.
+
+## Refunds and disputes
+
+A refund, chargeback or won dispute changes the affiliate's commission by the same proportion as the reversal, never by more than they received. A won dispute restores it. The 2% fee is never returned. Programs with **Commission taken back** turned off skip this, using the setting at the time of the sale.
+
+Reversals are applied to the balance immediately.
+
+## When commission becomes available
+
+Commission is **Pending** until the underlying payment settles, then becomes **Available** on the date shown in the earnings list.
+
+## Limits
+
+* One credit per payment, so webhook retries never pay twice.
+* USD sales only, and only sales with a positive net.
+* Your own organization can't be an affiliate of its own program.
+* There is no fraud screening on clicks or referrals yet, so review new affiliates on public programs.
