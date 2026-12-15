@@ -1,7 +1,9 @@
 ---
 title: 'Create a revenue split'
-description: 'Add recipients, activate the split, and manage it afterwards'
+description: 'Add recipients, activate the split and manage it afterwards'
 ---
+
+A new split starts as a draft. You add recipients, they accept, and then you activate it. Only sales made after you activate are shared.
 
 <Note>
   Only organization owners can create or change a split.
@@ -10,9 +12,8 @@ description: 'Add recipients, activate the split, and manage it afterwards'
 ## Create a split
 
 <Frame>
-  <img src="/images/revenue-splits/create-split.webp" alt="The Create revenue split form with split details, which sales, recipients and a live summary" />
+  <img src="/images/revenue-splits/create-split.webp" alt="The Create revenue split form with split details, which sales, two recipients, the refund setting and what a $96 sale looks like" />
 </Frame>
-
 
 <Steps>
   <Step title="Open Revenue splits">
@@ -20,74 +21,116 @@ description: 'Add recipients, activate the split, and manage it afterwards'
   </Step>
 
   <Step title="Name the split">
-    **Name** is required, for example *Founders*. Recipients see the name and description when they are invited.
+    **Name** is required, for example *Founders*. **Description** is optional. Recipients see both when they're invited, so say who shares in these sales and why.
   </Step>
 
   <Step title="Choose which sales">
-    * **Every sale** shares all of your sales.
-    * **Every sale of one product** shares only that product's sales. Pick the product.
-  </Step>
+    Under **Share from**, pick **Every sale** or **Every sale of one product**, then the product.
 
-  <Step title="Add recipients (optional)">
-    Add up to 10 recipients. For each one, give an **email or organization ID** and a **share percent**.
-
-    * Shares can be from 1% to 100% and the total across pending and active recipients can't go over 100%.
-    * An **organization ID** invites that organization's owner, and only that organization can accept. You'll find the ID in the organization's settings.
-    * An **email** lets the invitee accept with whichever organization they are signed in to.
-    * You can't add your own organization.
-
-    You can also add recipients after creating the split.
+    You can have one active split for every sale and one for each product. For a product's sales, its product split replaces the every-sale split.
 
     <Frame>
-      <img src="/images/revenue-splits/add-recipient.webp" alt="The Add a recipient dialog with email or organization ID, display name and share" />
+      <img src="/images/revenue-splits/product-picker.webp" alt="The Which sales section with Every sale of one product selected and the product list open" />
     </Frame>
   </Step>
 
-  <Step title="Choose refund behaviour">
-    **Take back shares on refunds** is on by default. When a sale is refunded, each recipient's share is reduced by the same proportion. The 2% fee is never returned.
+  <Step title="Add recipients">
+    Add up to 10. For each one, enter an **Email or organization ID** and a **Share, %**.
+
+    * A share can be 1% to 100%, with up to four decimals. All shares together, including invites not yet accepted, can add up to 100%.
+    * An **email** lets the person accept with whichever Kelviq organization they're signed in to.
+    * An **organization ID** sends the invite to that organization, and only it can accept. The recipient finds their ID in their Kelviq settings.
+    * You can't add your own organization.
+
+    The line under the recipients shows how much you're sharing and how much stays with you. You can also skip this step and add recipients later.
+  </Step>
+
+  <Step title="Choose what happens on refunds">
+    **Take back shares on refunds** is on by default. If a sale is refunded or lost in a dispute, each recipient's share of it is taken back. Turn it off and recipients keep their share.
   </Step>
 
   <Step title="Create the split">
-    The summary on the right shows what a $96 sale looks like. Click **Create split**. It starts as a **Draft**, and nothing is shared yet.
+    The card on the right shows what a \$96 sale looks like with your shares. Click **Create split**.
+
+    Each recipient gets an email invite. The split stays a **Draft**, and nothing is shared yet.
   </Step>
 </Steps>
 
 ## Activate the split
 
-A recipient gets an email. When at least one recipient has accepted, the **Activate** button on the split's page turns on. Click it to start sharing.
+Once at least one recipient accepts, the split page shows **Ready to activate**. Click **Activate**, then confirm.
+
+<Frame>
+  <img src="/images/revenue-splits/split-draft.webp" alt="A draft split with the Ready to activate banner, the Activate button and its recipients" />
+</Frame>
+
+Sharing starts with the next sale. Recipients who accept later start receiving from the sale after they accept.
+
+<Frame>
+  <img src="/images/revenue-splits/activate-split.webp" alt="The Activate dialog saying which recipients get a share from the next sale" />
+</Frame>
 
 <Warning>
-  Only sales from now on are shared. Sales made before you activate are never shared, and sales made while the split is paused are never shared either.
+  Sales made before you activate, or while the split is paused, are never shared.
 </Warning>
-
-Only one split can be active for your whole organization, and one for each product.
 
 ## Manage a split
 
+The split page shows what each sale shares, what you keep, every recipient and every sale shared.
+
 <Frame>
-  <img src="/images/revenue-splits/split-detail.webp" alt="A split page with share tiles, the recipients table and the sales shared table" />
+  <img src="/images/revenue-splits/split-detail.webp" alt="The Founders split with share and money totals, the recipients table and the sales shared table" />
 </Frame>
 
-On the split's page, the **Recipients** table shows each recipient's share, status, invite date and response date. Use the **⋯** menu on a row to edit the share or name, remove the recipient, or resend the invite.
+* **Recipients** lists each recipient's share, status, invite and response dates, and what they've earned, had taken back and kept. A changed share shows its old value and when it changed.
+* **Sales shared** lists each sale with its net, the split fee, the amount shared, what you kept and its status. A refunded sale shows as **Taken back**.
 
-| Status | Meaning |
+### Change the split
+
+Use the **⋯** menu at the top of the split page.
+
+<Frame>
+  <img src="/images/revenue-splits/split-actions.webp" alt="The split menu with Edit split, Pause split and Archive split" />
+</Frame>
+
+| Action | What happens |
 | --- | --- |
-| Pending | Invited, hasn't responded. Nothing is shared with them. |
-| Accepted | Accepted and receiving their share. |
+| **Edit split** | Change the name, description and refund setting. These apply to sales from now on. You can't change which sales the split covers. |
+| **Pause split** | Nothing is shared while it's paused. |
+| **Resume** | Sharing starts again from that moment. Sales made while it was paused are never shared. |
+| **Archive split** | Recipients stop receiving shares and open invites are withdrawn. History stays. You can't undo this. |
+
+<Frame>
+  <img src="/images/revenue-splits/archive-split.webp" alt="The Archive split confirmation explaining that recipients stop receiving shares and that it can't be undone" />
+</Frame>
+
+### Change a recipient
+
+Click **Add recipient** to invite someone new. Use the **⋯** menu on a recipient's row for the rest.
+
+<Frame>
+  <img src="/images/revenue-splits/add-recipient.webp" alt="The Add a recipient dialog with email or organization ID, display name and share" />
+</Frame>
+
+<Frame>
+  <img src="/images/revenue-splits/recipient-actions.webp" alt="The menu on a pending recipient with Edit, Resend invite and Revoke invite" />
+</Frame>
+
+| Action | What happens |
+| --- | --- |
+| **Edit** | Change their share or display name. It applies to sales from now on. Sales already shared keep the old share. |
+| **Resend invite** | Sends the invite email again. Only for a recipient who hasn't responded. |
+| **Revoke invite** | The link in their email stops working, and their share stays with you. |
+| **Remove** | They stop getting a share of new sales. What they've already earned stays theirs. |
+
+| Recipient status | Meaning |
+| --- | --- |
+| Pending | Invited and hasn't responded. Nothing is shared with them. |
+| Accepted | Receives their share while the split is active. |
 | Declined | Turned down the invite. You can invite them again. |
-| Revoked | You withdrew a pending invite. |
-| Removed | You removed an active recipient. They get no share from the next sale. |
-
-| Action | Effect |
-| --- | --- |
-| Edit a share | Applies to future sales only. Past sales keep the share they used. |
-| Remove a recipient | No share from the next sale. Their past shares can still be reversed on refunds. |
-| Pause | Stops sharing. |
-| Resume | Sharing restarts from that moment. |
-| Archive | Stops sharing for good, withdraws open invites and keeps all history. An archived split can't be edited or reactivated. |
-
-The **Sales shared** table lists each shared sale with the sale net, the split fee, the amount shared, what you keep and its status. The page tiles show the percentage shared on each sale, the share waiting to be accepted and what you keep.
+| Revoked | You withdrew the invite before they responded. |
+| Removed | You removed them. They get nothing from later sales. |
 
 ## Refunds
 
-A refund, chargeback or won dispute is applied to every recipient in proportion, never by more than they received. A won dispute restores their shares. Splits with refunds turned off skip this, using the setting at the time of each sale.
+With **Take back shares on refunds** on, a refund or a lost dispute takes back each recipient's share of that sale in proportion, never more than they received. A split uses the refund setting it had when the sale was made.

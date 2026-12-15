@@ -177,7 +177,8 @@
           },
           {
             "group": "Affiliates",
-            "icon": "/icons/user.svg",
+            "tag": "Beta",
+            "icon": "/icons/connect.svg",
             "pages": [
               "affiliates/overview",
               "affiliates/create-a-program",
@@ -188,7 +189,8 @@
           },
           {
             "group": "Revenue splits",
-            "icon": "/icons/receipt.svg",
+            "tag": "Beta",
+            "icon": "/icons/split.svg",
             "pages": [
               "revenue-splits/overview",
               "revenue-splits/create-a-split",

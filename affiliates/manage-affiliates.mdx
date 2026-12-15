@@ -1,83 +1,91 @@
 ---
 title: 'Manage affiliates'
-description: 'Invite affiliates, approve applicants, and review the sales each one brings in'
+description: 'Invite and approve affiliates, change their commission, and see what each one brought in'
 ---
 
-The **Affiliates** page shows your program at a glance: revenue from affiliates, commission paid, active affiliates, clicks, unique leads, checkouts started, conversions and conversion rate. Use the date range at the top to change the period.
+**Affiliates → Overview** shows how your program is doing and lists every affiliate. The totals cover revenue from affiliates, commission, conversion rate, active affiliates, clicks, unique leads, checkouts started and conversions. Change the period with the date range at the top. The default is the last 30 days.
+
+<Frame>
+  <img src="/images/affiliates/program-overview.webp" alt="The Affiliates overview with program totals, the top affiliates strip and the affiliates list, including one waiting for approval" />
+</Frame>
 
 ## Invite an affiliate
 
-<Frame>
-  <img src="/images/affiliates/invite-affiliate.webp" alt="The Invite an affiliate dialog with email, name, optional code and commission" />
-</Frame>
-
-
 <Steps>
   <Step title="Click Invite affiliate">
-    On the **Affiliates** page, click **Invite affiliate**.
+    On **Affiliates → Overview**, click **Invite affiliate**.
   </Step>
 
   <Step title="Enter their details">
-    * **Email** and **Name** are required.
-    * **Code** is optional. Use 3 to 32 letters or numbers. Leave it empty and Kelviq makes a readable one from their name.
-    * **Commission** is optional. It starts at the program's rate. Change it to give this affiliate different terms.
+    * **Email** and **Name** are required. Only you see the name, in the affiliates list.
+    * **Code** is optional. Use 3 to 32 letters or numbers. Leave it empty and Kelviq makes one for them.
+    * **Commission** starts at the program's rate. Change it to give this affiliate different terms.
   </Step>
 
   <Step title="Send the invite">
-    They get an email with your terms and a link. Invited affiliates skip approval. The invite shows as **Invited** until they accept.
+    Click **Send invite**. They get an email with your terms and join with their own Kelviq organization. Affiliates you invite skip approval. They show as **Invited** until they respond.
   </Step>
 </Steps>
 
-You can also share your join page with **Copy join link** if you made the program public.
+<Frame>
+  <img src="/images/affiliates/invite-affiliate.webp" alt="The Invite an affiliate dialog with email, name, code and commission filled in" />
+</Frame>
 
-<Note>
-  An affiliate accepts with a Kelviq organization of their own. Your own organization cannot be an affiliate of your program.
-</Note>
+If your program is public, you can also share your join page. Open the **⋯** menu at the top of the page and choose **Copy join link**.
+
+## Approve people who ask to join
+
+When your program needs approval, people who join from your join page show as **Waiting for approval**. Click **Approve** to let them start earning, or **Decline** to turn them down. Someone you decline can ask again, and you can invite them later.
 
 ## Affiliate statuses
 
 | Status | Meaning |
 | --- | --- |
 | Invited | You sent an invite and they haven't responded. |
-| Waiting for approval | Someone applied through your join page and is waiting for you. |
-| Active | Their code and link work and they earn commission. |
-| Suspended | Their code is switched off. No new commission, but past sales can still be reversed. |
-| Declined | They turned down the invite. You can invite them again. |
-| Removed | You removed them. History is kept and all their referrals end. |
-| Left | The affiliate left your program. |
+| Waiting for approval | They asked to join from your join page. |
+| Active | Their code and link work, and they earn commission. |
+| Suspended | Their code is off and they earn no new commission. |
+| Declined | They turned down your invite, or you declined their request. |
+| Removed | You revoked them. Their code stops working for good. |
+| Left | They left your program. |
 
-## Actions
+## Change an affiliate
 
-Use the **⋯** menu on a row:
+Use the **⋯** menu on an affiliate's row, or on their page.
 
 <Frame>
-  <img src="/images/affiliates/affiliate-actions.webp" alt="The row menu on the affiliates list with approve, suspend, copy and revoke actions" />
+  <img src="/images/affiliates/affiliate-actions.webp" alt="The menu on an active affiliate with Copy tracked link, Change commission, Suspend and Revoke" />
 </Frame>
 
+| Action | What happens |
+| --- | --- |
+| **Copy tracked link** | Copies their link so you can send it to them. |
+| **Change commission** | Gives them their own rate or amount. It applies to customers they bring in from now on. Customers they already brought in keep their terms. |
+| **Suspend** | Their code stops working and they earn no new commission. Commission on a past sale is still taken back if that sale is refunded. |
+| **Reactivate** | Turns a suspended affiliate back on. Sales made while they were suspended don't count. |
+| **Revoke** | Their code stops working for good, and they earn nothing from future sales or renewals. Past commission stays theirs. You can't undo this. |
+| **Resend invite**, **Copy invite link**, **Cancel invite** | For an invite that hasn't been accepted yet. |
 
-* **Approve** an applicant who is waiting for approval, or **Reactivate** a suspended affiliate.
-* **Change commission** to give one affiliate a different rate or amount than the program's. Customers they already referred keep the commission they started with.
-* **Suspend** an active affiliate. Their coupon stops working.
-* **Resend invite** to an affiliate who hasn't responded.
-* **Copy link** or **Copy code** to share with them.
-* **Revoke** to end their participation. On an invite that hasn't been accepted, the same action reads **Cancel invite**.
+<Frame>
+  <img src="/images/affiliates/change-commission.webp" alt="The Change commission dialog for one affiliate, with the program's terms shown under the field" />
+</Frame>
 
-<Warning>
-  Revoking ends all of the affiliate's referrals, so they stop earning on renewals. This can't be undone, although you can invite them again.
-</Warning>
+To put an affiliate back on the program's terms, open **Change commission** and click the **Use the program's** link, which shows the program's rate (for example **Use the program's 25%**).
 
 ## See what an affiliate brought in
 
-Click an affiliate to open their page. It shows their code, coupon, tracked link, commission, clicks, unique leads, checkouts, conversions and conversion rate. The **Referrals** list shows each customer they brought in, whether it came from the **Coupon** or the **Link**, the first order, the commission rate, when commission ends and the status.
+Click an affiliate to open their page. The top card shows their **Code**, **Customer coupon** and **Tracked link**. Below that are their commission, conversions, conversion rate, clicks, unique leads and checkouts started.
 
-
-<Frame>
-  <img src="/images/affiliates/affiliate-detail.webp" alt="An affiliate page with code, coupon, tracked link, stats and the referrals list" />
-</Frame>
-
-For every attributed sale, see **Affiliates → Referred sales**.
+**Referrals** lists every customer they brought in: whether it came from their link or their coupon, the first order, the commission rate, what they've earned from that customer, when the commission ends and whether it's still active.
 
 <Frame>
-  <img src="/images/affiliates/referred-sales.webp" alt="The Referred sales list showing each attributed sale with its affiliate code, status and commission" />
+  <img src="/images/affiliates/affiliate-detail.webp" alt="An affiliate's page with their code, coupon and tracked link, their totals and the referrals list" />
 </Frame>
 
+## See every referred sale
+
+**Affiliates → Referred sales** lists every sale an affiliate brought in, with the date, the affiliate and code, the sale net, the rate and the commission. Search by order or code, or show only sales whose commission was **Taken back**.
+
+<Frame>
+  <img src="/images/affiliates/referred-sales.webp" alt="The Referred sales list with each sale's date, affiliate, code, sale net, rate and commission, including one taken back" />
+</Frame>
