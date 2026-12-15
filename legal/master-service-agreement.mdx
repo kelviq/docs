@@ -5,8 +5,8 @@ description: "Master Service Agreement for sellers using the Kelviq platform"
 ---
 
 <Info>
-**Effective Date:** February 11, 2026
-**Version:** 1.0
+**Effective Date:** January 15, 2027
+**Version:** 1.1
 </Info>
 
 <Card>
@@ -33,14 +33,17 @@ This Agreement governs your use of Kelviq's platform to sell digital products, i
 | **Buyer** | Any end customer who purchases a Product through Kelviq Checkout. |
 | **Chargeback** | A payment dispute initiated by a Buyer through their bank, card issuer, or payment method provider. |
 | **Connected Account** | The Stripe account created for the Seller as part of the Kelviq onboarding process, used to receive payouts. |
+| **Fraudulent Conduct** | Intentional deception of Kelviq, Buyers, or payment partners, as described in Section 10.2. |
 | **Kelviq Checkout** | The hosted checkout experience operated by Kelviq where Buyers complete purchases. |
 | **Kelviq Platform** or **Platform** | The Kelviq website, dashboard, APIs, checkout, and all related tools and services. |
 | **Merchant of Record** or **MoR** | The entity that is the legal seller in a transaction, appears on the Buyer's bank or card statement, and is responsible for payment processing, receipts, refunds, disputes, and applicable tax obligations. |
 | **Net Revenue** | The gross amount collected from a Buyer for a transaction, minus applicable taxes, Kelviq platform fees, payment processing fees, and any refunds or chargebacks. |
+| **Network Fines** | Any fine, penalty, assessment, non-compliance fee, or similar charge that Stripe, a card network, a bank, or a regulator imposes on or passes to Kelviq in connection with the Seller's account, Products, or transactions. |
 | **Payout** | The transfer of Net Revenue from Kelviq to the Seller's Connected Account or bank account. |
 | **Platform Fees** | The fees charged by Kelviq for use of the Platform, as described in Section 6 and displayed in the Seller Dashboard. |
 | **Product** | Any digital good, software, or subscription listed for sale by the Seller through the Kelviq Platform. |
 | **Prohibited Activity** | Any activity described in Section 10 of this Agreement or the Kelviq Approved and Prohibited Business Policy. |
+| **Related Account** | Any Kelviq account that Kelviq reasonably determines is owned, controlled, or operated by the Seller, by any of the Seller's owners, directors, or representatives, or by a person acting on their behalf. |
 | **Statement Descriptor** | The text that appears on a Buyer's bank or card statement identifying the merchant for a transaction. |
 | **Stripe** | Stripe, Inc. and its affiliates, the payment infrastructure provider used by Kelviq. |
 
@@ -104,6 +107,30 @@ Kelviq may re-review a Seller's account at any time and may suspend or terminate
 ### 4.5 Ongoing Compliance
 
 The Seller must promptly notify Kelviq of any material changes to their business, including changes to the types of Products sold, business structure, ownership, country of operation, or any event that could affect the Seller's eligibility under this Agreement or the Approved and Prohibited Business Policy.
+
+### 4.6 Adding Products
+
+The Seller may add new Products at any time without asking Kelviq first, as long as each Product is allowed under the Approved and Prohibited Business Policy and its listing accurately describes what Buyers receive.
+
+Where a new Product is in an entirely different category from the business Kelviq reviewed, Kelviq recommends creating a separate organization for it, so that the new Product goes through its own compliance review before it is sold. This is a recommendation and not a requirement. A Product that has been reviewed up front is less likely to be paused later while Kelviq asks questions about it.
+
+A Product in a restricted category under that policy needs Kelviq's review before it goes on sale. If the Seller is unsure whether a Product is allowed, the Seller can email [support@kelviq.com](mailto:support@kelviq.com) before listing it.
+
+Kelviq may review any new Product and ask the Seller questions about it.
+
+### 4.7 Verification
+
+Kelviq may at any time review the Seller's websites, Product listings, and delivered content, and make test purchases. Where Kelviq needs to confirm what Buyers receive, or that the Seller has the rights to sell a Product, it may ask the Seller for access (such as a test account, a license key, or an invitation to gated content) or for supporting documents.
+
+The Seller must respond by the date stated in the request. If the Seller does not respond, Kelviq may pause Payouts until the request is resolved.
+
+### 4.8 Related Accounts
+
+A Seller that runs more than one genuine business may hold a Kelviq account for each.
+
+A Seller whose application was rejected, or whose account was suspended or terminated, must not open or use another Kelviq account to keep selling, whether directly or through another person or legal entity. The Seller must not split sales across accounts to avoid review or monitoring.
+
+Where Kelviq finds Fraudulent Conduct, it may treat the Seller's Related Accounts as a single account for holds, set-off, suspension, and termination.
 
 ## 5. Seller Obligations
 
@@ -187,6 +214,15 @@ Kelviq may delay, suspend, or withhold Payouts in the following circumstances:
 - Seller account suspension or termination
 - Legal or regulatory requirements, including court orders, subpoenas, or law enforcement requests
 - Negative account balance due to refunds, chargebacks, or fee adjustments
+- An unanswered verification request under Section 4.7
+
+### 7.6 Set-Off and Amounts Owed
+
+Kelviq may deduct amounts the Seller owes under this Agreement from the Seller's balance, reserve, and future Payouts. This includes refunds, Chargebacks, fees, and amounts owed under Sections 10.3 and 14.
+
+If the Seller's balance does not cover what is owed, the Seller must pay the shortfall within 30 days of Kelviq's written demand.
+
+Where the amount owed arises from Fraudulent Conduct, Kelviq may also recover it from the balance of any Related Account, and the Seller must pay Kelviq's reasonable costs of collecting it, including legal fees.
 
 ## 8. Reserves and Holdbacks
 
@@ -205,9 +241,24 @@ Kelviq reserves the right to require a reserve on the Seller's account if Kelviq
 
 If a reserve is imposed, Kelviq will notify the Seller in writing of the reserve percentage or fixed amount and the expected duration. Reserves may be implemented as a percentage of each transaction (rolling reserve) or as a fixed amount withheld from the Seller's balance. Kelviq will review reserves periodically and release them when the risk conditions that triggered the reserve have been resolved.
 
+Where a hold follows Fraudulent Conduct, Section 8.4 applies instead.
+
 ### 8.3 Post-Termination Reserve
 
-Upon termination of this Agreement, Kelviq may hold a reserve for up to **180 days** to cover potential chargebacks, refunds, or other liabilities arising from transactions processed during the term of the Agreement.
+Upon termination of this Agreement, Kelviq may hold a reserve for up to **180 days** to cover potential chargebacks, refunds, or other liabilities arising from transactions processed during the term of the Agreement. Where the termination follows Fraudulent Conduct, Section 8.4 applies instead.
+
+### 8.4 Extended Hold for Fraudulent Conduct
+
+This Section applies only where Kelviq determines that the Seller has engaged in Fraudulent Conduct. In that case Kelviq may hold the Seller's entire balance and all pending Payouts until the latest of:
+
+- **270 days** after the last transaction processed for the Seller
+- The date every refund, Chargeback, Network Fine, and claim relating to the Seller's transactions has been finally resolved and paid
+- The end of the longest subscription period that a Buyer has paid for through the Seller's account
+- The date Stripe or a card network lifts any hold, reserve, or monitoring program applied to Kelviq because of the Seller's account
+
+Kelviq will then pay the Seller any balance that remains after the deductions in Sections 7.6 and 10.3. Amounts that are not payable under Section 10.3 are not released.
+
+While Kelviq investigates suspected Fraudulent Conduct, it may hold Payouts under Section 7.5. Kelviq will tell the Seller that the account is under review and give the Seller the chance to respond. If the investigation does not find Fraudulent Conduct, Kelviq will release the hold and the rest of this Agreement applies as normal.
 
 ## 9. Disputes, Chargebacks, and Refunds
 
@@ -236,6 +287,8 @@ Kelviq manages refund requests from Buyers. The applicable refund policy is disp
 - By Kelviq in accordance with the refund policy displayed at checkout
 - By Kelviq where required by applicable consumer protection law
 - By Kelviq to resolve disputes or prevent chargebacks
+- By Kelviq where it reasonably believes a transaction was fraudulent, unauthorized, or made in error
+- By Kelviq where the transaction was part of Fraudulent Conduct (see Section 10.3)
 
 Refund amounts are deducted from the Seller's balance or future Payouts. Payment processing fees may or may not be refunded depending on the payment method and processor terms.
 
@@ -244,6 +297,8 @@ Refund amounts are deducted from the Seller's balance or future Payouts. Payment
 If the Seller's refund rate exceeds 10% of transactions over any rolling 30-day period, Kelviq may review the Seller's account and take action including requiring product changes, imposing payout holds, or terminating this Agreement.
 
 ## 10. Prohibited Activities
+
+### 10.1 What the Seller Must Not Do
 
 The Seller must not engage in any activity that violates applicable law, payment network rules, or the Kelviq Approved and Prohibited Business Policy (available at docs.kelviq.com and incorporated into this Agreement by reference).
 
@@ -260,6 +315,43 @@ Without limiting the foregoing, the Seller must not:
 - Process transactions that are not genuine sales of Products (including money laundering, structuring, or fraudulent transactions)
 - Provide false or misleading information to Kelviq, Buyers, or payment partners
 - Attempt to evade Kelviq's review process, compliance monitoring, or enforcement actions
+- Sell IPTV services, or logins and seats for someone else's streaming or subscription service
+- Knowingly misdescribe a business, Product, or website to obtain or keep approval
+- Open or use a Related Account to keep selling after a rejection, suspension, or termination
+
+### 10.2 Fraudulent Conduct
+
+Fraudulent Conduct means intentional deception of Kelviq, Buyers, or payment partners. It occurs when Kelviq reasonably determines, based on evidence such as test purchases, delivered content, Buyer complaints, or the Seller's own records, that the Seller has knowingly done any of the following:
+
+- Obtained approval using a fabricated or misleading business, Product, or website, in order to sell something Kelviq would not have approved
+- Sold a prohibited Product under a listing that disguises what Buyers actually receive (for example, IPTV access listed as templates)
+- Given Kelviq false identity, ownership, or business information or documents
+- Processed transactions that are not genuine sales of Products
+- Used another account, person, or legal entity to keep selling after a rejection, suspension, or termination
+
+<Note>
+The following are not Fraudulent Conduct on their own, and are handled under the other Sections of this Agreement:
+
+- Adding a new Product that the Approved and Prohibited Business Policy allows, without telling Kelviq first
+- An honest mistake in a Product listing or in account information that the Seller corrects when asked
+- Listing a Product that turns out to be restricted or prohibited, where the Seller did not disguise it and stops selling it when Kelviq asks
+- A high refund or Chargeback rate
+</Note>
+
+### 10.3 Consequences of Fraudulent Conduct
+
+<Warning>
+Where Kelviq determines that the Seller has engaged in Fraudulent Conduct, Kelviq may take any or all of the following actions without prior notice.
+</Warning>
+
+1. **Suspend or terminate.** Kelviq may suspend or terminate the Seller's account and any Related Account under Section 16.3.
+2. **Refund Buyers.** Kelviq may cancel subscriptions and refund any or all Buyers of the affected Products. The Seller bears the refunded amounts and any processing fees that are not returned to Kelviq.
+3. **Withhold payment for fraudulent sales.** Kelviq does not have to pay the Seller any Net Revenue from transactions that were part of the Fraudulent Conduct. Kelviq may use those amounts to refund Buyers and to cover Chargebacks, Network Fines, and its costs under this Section.
+4. **Hold the remaining balance.** Kelviq may hold the rest of the Seller's balance under Section 8.4.
+5. **Recover costs.** The Seller must pay all Network Fines that result from the Fraudulent Conduct, and Kelviq's reasonable costs of investigating and responding to it, including legal fees.
+6. **Report.** Kelviq may share information about the Seller, its owners, and the Fraudulent Conduct with Stripe, card networks, other payment partners, regulators, and law enforcement. Card networks may then add the Seller and its owners to their industry record of terminated merchants. The Seller consents to this sharing.
+
+These rights are in addition to Kelviq's other rights under this Agreement and at law. The Seller may appeal a determination under the [Acceptable Use Policy](/legal/approved-prohibited-policy#83-appeal-process).
 
 ## 11. Data Processing and Privacy
 
@@ -302,6 +394,7 @@ The Seller represents and warrants that:
 - The Seller will comply with all applicable laws, regulations, and payment network rules
 - The Seller is not located in, and will not conduct business with individuals or entities in, any country or region subject to U.S. sanctions (as listed in the Approved and Prohibited Business Policy)
 - The Seller will not use the Platform for any Prohibited Activity
+- Neither the Seller nor any of its owners or directors has had an account terminated by Kelviq, a payment processor, or a card network for fraud, except as disclosed to Kelviq in writing before approval
 
 ## 14. Indemnification
 
@@ -314,6 +407,7 @@ The Seller agrees to defend, indemnify, and hold harmless Kelviq, its officers, 
 - The Seller's violation of applicable law or payment network rules
 - Disputes between the Seller and Buyers that are not attributable to Kelviq's actions as MoR
 - The Seller's handling of Buyer data received from Kelviq
+- The Seller's Fraudulent Conduct, including Network Fines and any investigation, audit, or enforcement action by a payment partner, card network, or regulator that results from it
 
 ### 14.2 Indemnification Procedure
 
@@ -348,8 +442,10 @@ Kelviq may terminate this Agreement immediately upon written notice if:
 
 - The Seller breaches any material provision of this Agreement
 - The Seller engages in Prohibited Activity
+- The Seller engages in Fraudulent Conduct
 - The Seller's chargeback or refund rates exceed acceptable thresholds
-- Kelviq is required to do so by law, regulation, or payment network rules
+- Kelviq is required to do so by law, regulation, or payment network rules, or Stripe or a card network asks Kelviq to stop processing for the Seller
+- A Related Account has been terminated for Fraudulent Conduct
 - The Seller's Stripe Connected Account is suspended or terminated by Stripe
 - Kelviq ceases to offer the Platform services
 
@@ -360,9 +456,10 @@ Kelviq may also terminate this Agreement for convenience with 30 days' written n
 Upon termination:
 
 - The Seller's access to the Platform will be disabled
-- Kelviq will process final Payouts for completed transactions, subject to any reserve hold described in Section 8.3
+- Kelviq will process final Payouts for completed transactions, subject to any reserve or hold under Sections 8.3 and 8.4, set-off under Section 7.6, and Section 10.3
 - The Seller must cease using Kelviq's branding, APIs, and checkout
-- Sections that by their nature should survive termination will survive, including Sections 9 (Disputes), 11 (Data), 14 (Indemnification), 15 (Limitation of Liability), and 17 (Governing Law)
+- After a termination for Fraudulent Conduct, the Seller and its owners, directors, and representatives may not open a new Kelviq account without Kelviq's written consent
+- Sections that by their nature should survive termination will survive, including Sections 4.7 (Verification and Monitoring), 7.6 (Set-Off and Amounts Owed), 8 (Reserves and Holdbacks), 9 (Disputes), 10.3 (Consequences of Fraudulent Conduct), 11 (Data), 14 (Indemnification), 15 (Limitation of Liability), and 17 (Governing Law)
 
 ## 17. Governing Law and Dispute Resolution
 
@@ -381,6 +478,8 @@ This Agreement, together with the Kelviq Approved and Prohibited Business Policy
 ### 18.2 Amendments
 
 Kelviq may update this Agreement from time to time. Material changes will be communicated to the Seller with at least 30 days' notice. Continued use of the Platform after the effective date of a change constitutes acceptance of the updated Agreement.
+
+A change to the prohibited or restricted categories in the Approved and Prohibited Business Policy takes effect when Kelviq publishes it, where the change is needed to comply with law, payment network rules, or a payment partner's requirements.
 
 ### 18.3 Assignment
 
