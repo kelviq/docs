@@ -8,7 +8,7 @@ By default, a checkout link sends the customer to a Kelviq-hosted page. With the
 It is a small script with no dependencies. It works with plain HTML and with any framework.
 
 <Note>
-Embedded checkout needs a **checkout session URL** created with the [Checkout API](/api-reference/checkout/create-a-checkout-session). Static `/buy/` links are not supported in embedded mode yet.
+You can embed either a **checkout session URL** created with the [Checkout API](/api-reference/checkout/create-a-checkout-session) or a **[static checkout link](/checkout/static-checkout-url)**. Static links need `@kelviq/js-checkout` 1.2.0 or later.
 </Note>
 
 ## 1. Install the SDK
@@ -36,9 +36,25 @@ Embedded checkout needs a **checkout session URL** created with the [Checkout AP
   </Tab>
 </Tabs>
 
-## 2. Create a checkout session
+## 2. Get a checkout URL
 
-Create the session from your backend with your server API key and pass the returned `checkoutUrl` to the browser. The same call accepts a customer, discount code, metadata, and the other options described in [Create a checkout session](/api-reference/checkout/create-a-checkout-session).
+The SDK takes one URL. Use a static checkout link when the same checkout works for every visitor, and a checkout session when your backend needs to set per-customer options.
+
+### Option A: a static checkout link
+
+Copy the link from **Set up checkout** in the dashboard, or build it as described in [Static checkout URL](/checkout/static-checkout-url). No backend call is needed.
+
+```text
+https://www.kelviq.com/buy/{PRODUCT_UUID}/?plan_identifier=pro&charge_period=MONTHLY
+```
+
+Pass the link to `Kelviq.open()` or `Kelviq.embed()` as it is. Kelviq creates the checkout session when the frame loads. The link's query parameters, such as `enabled`, `discount_code` and `customer_id`, work the same as on the hosted page.
+
+Leave `success_url` off the link unless you want your page to redirect after payment. See [Success callback or redirect](#success-callback-or-redirect).
+
+### Option B: a checkout session
+
+Create the session from your backend with your server API key and pass the returned `checkoutUrl` to the browser. Set `uiMode` to `"embedded"`: it makes `successUrl` optional, so the checkout can finish inside your page. The same call accepts a customer, discount code, metadata, and the other options described in [Create a checkout session](/api-reference/checkout/create-a-checkout-session).
 
 ```bash
 curl -X POST https://api.kelviq.com/api/v1/checkout/ \
@@ -47,7 +63,8 @@ curl -X POST https://api.kelviq.com/api/v1/checkout/ \
   -d '{
     "planIdentifier": "pro",
     "chargePeriod": "MONTHLY",
-    "customerId": "cust_789"
+    "customerId": "cust_789",
+    "uiMode": "embedded"
   }'
 ```
 
@@ -59,10 +76,10 @@ curl -X POST https://api.kelviq.com/api/v1/checkout/ \
 ```
 
 <Warning>
-Leave `successUrl` out of sessions you open with `kelviq.js` if you want the `onSuccess` callback. A session with a `successUrl` redirects your whole page to that URL when payment completes, and `onSuccess` never fires. See [Success callback or redirect](#success-callback-or-redirect).
+Leave `successUrl` out of sessions you open with `kelviq.js` if you want the customer to stay on your page. A session with a `successUrl` redirects your whole page to that URL when payment completes. Without `uiMode: "embedded"`, the API rejects a session that has no `successUrl`. See [Success callback or redirect](#success-callback-or-redirect).
 </Warning>
 
-Pass the `checkoutUrl` to the browser exactly as returned. Do not rewrite its host: the script only accepts messages from the origin of the URL you give it.
+Pass the URL to the browser exactly as you received it, whether it is a `checkoutUrl` or a static link. Do not rewrite its host: the script only accepts messages from the Kelviq origin that the URL belongs to.
 
 ## 3. Open checkout
 
@@ -75,7 +92,8 @@ Pass the `checkoutUrl` to the browser exactly as returned. Do not rewrite its ho
 
     <script>
       document.getElementById('buy').addEventListener('click', async () => {
-        // Your backend creates the session and returns { checkoutUrl }
+        // A static checkout link, or the checkoutUrl of a session
+        // that your backend created
         const { checkoutUrl } = await fetch('/api/checkout', { method: 'POST' })
           .then((r) => r.json());
 
@@ -102,7 +120,7 @@ Pass the `checkoutUrl` to the browser exactly as returned. Do not rewrite its ho
 
     <script>
       const handle = Kelviq.embed({
-        url: checkoutUrl, // from your backend
+        url: checkoutUrl, // a session's checkoutUrl or a static checkout link
         container: '#checkout',
         onSuccess: (order) => {
           console.log('Paid', order.orderId);
@@ -142,7 +160,7 @@ Kelviq.open({
 | Callback | When it fires | Argument |
 | --- | --- | --- |
 | `onLoaded` | The checkout has finished loading | — |
-| `onSuccess` | Payment completed and the confirmation rendered inside the checkout (sessions without a `successUrl` only) | `{ orderId, planName, amount, currency, email }` (all optional) |
+| `onSuccess` | Payment completed. Without a success URL the confirmation renders inside the checkout. With one, your page redirects straight after the callback | `{ orderId, planName, amount, currency, email }` (all optional) |
 | `onClose` | The checkout was closed: × button, Escape, backdrop click, the checkout's own back action, or `handle.close()` / `handle.destroy()` | — |
 | `onError` | The session cannot be checked out: expired, not found, or a network failure. The checkout shows its own error page | `{ code, message }` (both optional), for example `ERR_SESSION_EXPIRED` or `ERR_SESSION_NOT_FOUND` |
 
@@ -182,7 +200,7 @@ document.querySelector('#yearly').addEventListener('change', (event) => {
 });
 ```
 
-- Values must exist on the session: a plan from the offering and one of its enabled billing periods. The checkout ignores anything else.
+- Values must exist on the checkout: a plan from the offering and one of its enabled billing periods. The checkout ignores anything else.
 - If you change only the period and the current plan has no price for it, the checkout picks the first plan that does, as its own period tabs do.
 - Calls made before `onLoaded` are queued and applied once the checkout has loaded.
 - To hide the checkout's own plan selector and keep yours as the single source of truth, create the session with `plansEnabled: false`.
@@ -220,7 +238,7 @@ Call the SDK only in the browser, after the component has mounted, and clean up 
     }
     ```
 
-    In Next.js, mark the component with `'use client'`. The `url` comes from a server action or route handler that calls the Checkout API with your server API key.
+    In Next.js, mark the component with `'use client'`. The `url` is a static checkout link, or it comes from a server action or route handler that calls the Checkout API with your server API key.
   </Tab>
   <Tab title="Vue">
     ```vue
@@ -245,18 +263,20 @@ Call the SDK only in the browser, after the component has mounted, and clean up 
 
 ## Success callback or redirect
 
-A checkout session ends in exactly one of two ways, decided by whether it has a `successUrl`:
+An embedded checkout ends in one of two ways, decided by whether it has a success URL. That is `successUrl` on a session, or `success_url` on a static link.
 
-| Session | On payment success |
+| Checkout | On payment success |
 | --- | --- |
-| **Without `successUrl`** | The confirmation screen renders inside the overlay or frame and `onSuccess` fires with the order details. Your page does not navigate. |
-| **With `successUrl`** | Your whole page (not just the frame) navigates to `successUrl`. `onSuccess` and `onClose` do not fire. |
+| **Without a success URL** | The confirmation screen renders inside the overlay or frame and `onSuccess` fires with the order details. Your page does not navigate. |
+| **With a success URL** | `onSuccess` fires, then your whole page (not just the frame) navigates to the success URL at once. `onClose` does not fire. |
 
-If you rely on `onSuccess` for analytics or to update your UI, create the session without a `successUrl`. For fulfilment, use the [`checkout.completed` webhook](/guides/webhooks) in either case: a browser callback can be missed if the customer closes the tab.
+If you use `onSuccess` to update your UI, leave the success URL out. With a success URL the page unloads straight after the callback, so do not start work in it that has to finish. For fulfilment, use the [`checkout.completed` webhook](/guides/webhooks) in either case: a browser callback can be missed if the customer closes the tab.
+
+An embedded static link never falls back to a default success page. Without `success_url` on the link, the checkout always finishes inside your page.
 
 ## Sandbox
 
-Sessions created with a sandbox server API key return a sandbox `checkoutUrl`. Pass it to `kelviq.js` the same way; the script works with both environments. Use a test card (for example `4242 4242 4242 4242`) to complete a test payment. See [Sandbox](/guides/sandbox) and [Test payments](/guides/test-payments).
+Sessions created with a sandbox server API key return a sandbox `checkoutUrl`, and sandbox static links start with `https://www.kelviq.com/sandbox/buy/`. Pass either to `kelviq.js` the same way; the script works with both environments. Use a test card (for example `4242 4242 4242 4242`) to complete a test payment. See [Sandbox](/guides/sandbox) and [Test payments](/guides/test-payments).
 
 ## Browser support
 
@@ -265,7 +285,8 @@ Sessions created with a sandbox server API key return a sandbox `checkoutUrl`. P
 
 ## Limitations
 
-- **Static checkout links** (`https://www.kelviq.com/buy/…`) cannot be embedded yet. Create a session with the Checkout API and embed its `checkoutUrl`.
+- **Static checkout links** need `@kelviq/js-checkout` 1.2.0 or later. The `@1` script tag already serves it. With npm, update the package.
+- Only products that use Kelviq Checkout can be embedded. For any other product the frame shows an error page.
 - **Redirect-based payment methods** such as iDEAL and Bancontact are not supported in embedded mode. Card payments, including 3D Secure challenges, work.
 - Kelviq controls which sites may frame the checkout. If your embed renders blank and the browser console reports a `frame-ancestors` violation, contact [hi@kelviq.com](mailto:hi@kelviq.com) with the domain you embed from.
 
@@ -276,7 +297,7 @@ Sessions created with a sandbox server API key return a sandbox `checkoutUrl`. P
 </Accordion>
 
 <Accordion title="onSuccess never fires">
-  The session was created with a `successUrl`, so the page redirected instead. Create the session without a `successUrl`, or handle the redirect landing page on your side.
+  The payment may not have completed, or your page redirected to a success URL before the callback's work finished. Leave `successUrl` (or `success_url` on a static link) out to keep the customer on your page, or handle the redirect landing page on your side.
 </Accordion>
 
 <Accordion title="The frame shows an error page">
@@ -284,5 +305,5 @@ Sessions created with a sandbox server API key return a sandbox `checkoutUrl`. P
 </Accordion>
 
 <Accordion title="The inline frame does not resize">
-  Make sure you passed the `checkoutUrl` exactly as the API returned it. The script ignores messages from any other origin, including a different subdomain of the same host.
+  Make sure you passed the `checkoutUrl` exactly as the API returned it, or the static link exactly as the dashboard gave it. The script ignores messages from any other origin, including a different subdomain of the same host. If you embed a static link, check that `@kelviq/js-checkout` is 1.2.0 or later.
 </Accordion>

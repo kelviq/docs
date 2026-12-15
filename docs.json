@@ -124,6 +124,7 @@
               "checkout/checkout-configuration",
               "checkout/checkout-examples",
               "checkout/static-checkout-url",
+              "checkout/embed-checkout",
               "checkout/checkout-design",
               "checkout/customize-a-checkout-session",
               "checkout/custom-fields",
