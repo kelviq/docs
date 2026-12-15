@@ -410,7 +410,7 @@ const response = await client.checkout.createSession({
 
     * `customization` : An object that overrides the look of this session with the same settings as Checkout design (`branding`, `theme`, `visibility`). It is merged over your Checkout design settings, so send only the keys you want to change. See [Customize a checkout session](/checkout/customize-a-checkout-session).
 
-    * `metadata` : An object of arbitrary key-value pairs to attach to the checkout session. The keys are preserved exactly as supplied and the object is returned unchanged on the `checkout.completed` webhook's `metadata` field. Example: `{ "order_ref": "ABC-123", "source": "pricing_page" }`.
+    * `metadata` : An object of arbitrary key-value pairs to attach to the checkout session. The keys are preserved exactly as supplied and the object is returned unchanged on the `checkout.completed` webhook's `metadata` field. Example: `{ "order_ref": "ABC-123", "source": "pricing_page" }`. To credit a sale to an affiliate, put the affiliate's code in `affiliate_code`, `affiliateCode` or `ref`; see [Credit an affiliate](/checkout/checkout-metadata#credit-an-affiliate).
 
 
 To create a session for a checkout embedded in your own page, set `uiMode` and leave out `successUrl`:

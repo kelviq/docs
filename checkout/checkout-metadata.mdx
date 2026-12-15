@@ -200,6 +200,42 @@ Metadata is helpful context, but it is not proof of payment or authorization. Co
 
 Checkout metadata describes one checkout session. Customer metadata describes the customer record and can be managed through the Customers API. Adding metadata to a checkout session does not replace or update customer metadata.
 
+## Credit an affiliate
+
+If you run an affiliate program, an affiliate's link sends the visitor to your website with the affiliate's code in the `ref` query parameter, for example `https://example.com/pricing?ref=7D0YOI0G`. Keep that code until the visitor checks out, then pass it in the session's metadata. Kelviq credits the sale to the affiliate.
+
+Kelviq reads the code from any of these metadata keys:
+
+| Key | Example |
+| --- | --- |
+| `affiliate_code` | `affiliate_code: "7D0YOI0G"` |
+| `affiliateCode` | `affiliateCode: "7D0YOI0G"` |
+| `ref` | `ref: "7D0YOI0G"` |
+
+```json
+{
+  "planIdentifier": "pro",
+  "chargePeriod": "MONTHLY",
+  "customerId": "cust_789",
+  "successUrl": "https://example.com/checkout/success",
+  "metadata": {
+    "affiliate_code": "7D0YOI0G",
+    "order_ref": "ABC-123"
+  }
+}
+```
+
+How Kelviq reads the code:
+
+- The code is not case sensitive.
+- A value that is not the code of one of your affiliates is ignored, so you can keep using `ref` for your own values.
+- If more than one of the keys is set, Kelviq checks them in the order of the table and credits the first one that belongs to an active affiliate.
+- A `discountCode` on the session comes first. When it is an affiliate's code, that affiliate is credited.
+
+Metadata credits the affiliate but does not give the customer the affiliate's discount. If your program offers customers a discount, also pass the code as `discountCode`, exactly as it was issued (in capitals). The request fails if the code has no active discount.
+
+You do not need these keys for [Kelviq checkout links](/checkout/static-checkout-url). Kelviq remembers the affiliate's link in the customer's browser and credits the affiliate itself.
+
 ## Test the complete flow
 
 1. Create a session with a sandbox server API key and recognizable test metadata.
