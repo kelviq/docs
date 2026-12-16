@@ -1,0 +1,68 @@
+---
+title: 'How attribution works'
+description: 'How a sale is credited to an affiliate, and how renewals and refunds are handled'
+---
+
+Attribution decides which affiliate gets credit for a sale. Kelviq credits a sale through the affiliate's code, either typed at checkout or carried in from their tracked link.
+
+## Two ways a sale is credited
+
+<CardGroup cols={2}>
+  <Card title="Code at checkout" icon="/icons/tag.svg">
+    The customer types the affiliate's code at checkout, gets the coupon's discount, and the sale is credited. You don't need to change anything on your site.
+  </Card>
+  <Card title="Tracked link" icon="/icons/rocket.svg">
+    The customer clicks the affiliate's link and lands on your site with the code in the address. The sale is credited when the code reaches the checkout.
+  </Card>
+</CardGroup>
+
+If a sale has both a typed code and a code from a link, the typed code wins.
+
+## The tracked link
+
+Each affiliate's link goes through Kelviq first, so the click can be counted. When someone opens it, Kelviq:
+
+1. Counts the click.
+2. Remembers the visitor, so repeat visits count as one **unique lead**.
+3. Keeps the code for as long as a click counts in your program (30 days by default).
+4. Sends the visitor to your program's website with `?ref=` and the code added to the address, for example `acme.com/pricing?ref=NORTHWIND20`.
+
+Links only send visitors to your program's own website. A suspended or revoked affiliate's link still opens your site, but the click isn't counted.
+
+### Pass the code into checkout
+
+If you create checkout sessions from your own backend, read `ref` from the landing page address and put the code in the session [metadata](/checkout/checkout-metadata) under `ref`, `affiliate_code` or `affiliateCode`. The sale is credited to that affiliate even when the customer doesn't type a code.
+
+## When a sale is credited
+
+The **first paid order of a subscription** creates a referral. The referral ties the customer and the subscription to the affiliate, and records the commission rate and when it ends.
+
+You see referrals on the affiliate's page under **Referrals**, and every credited sale under **Affiliates → Referred sales**.
+
+## Renewals
+
+Every later payment on that subscription is credited through the referral, so the affiliate keeps earning on renewals after a one-time coupon stops applying.
+
+| Commission lasts | What happens |
+| --- | --- |
+| For the customer's lifetime | Commission is paid for as long as the subscription runs. |
+| For a number of months | Commission is paid until that many months after the first purchase. Later renewals are all yours. |
+
+Changing the program's terms or an affiliate's commission doesn't change referrals that already exist. Each customer keeps the rate and end date they started with.
+
+## Refunds and disputes
+
+With **Take back commission on refunds** on, a refund or a dispute the customer wins takes back the affiliate's commission on that sale in proportion, never more than they received. The change shows on their balance right away. If you win the dispute later, the commission is given back.
+
+A sale uses the refund setting the program had when the sale was made.
+
+## When commission becomes available
+
+Commission is **Pending** until the payment behind it settles. It becomes **Available** on the date shown in the affiliate's earnings list.
+
+## Limits
+
+* Each payment is credited once.
+* Only sales in USD earn commission, and only when you receive something for the sale.
+* Your own organization can't be an affiliate of your program.
+* Kelviq doesn't screen clicks or referrals for fraud, so check who asks to join a public program before you approve them.
