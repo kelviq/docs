@@ -19,14 +19,14 @@ These are the defaults for the organization owner.
 
 | Event | Sent when | Email | Mobile |
 | --- | --- | --- | --- |
-| **New sale** | A customer completes a first purchase or starts a subscription. | On | On |
+| **New sale** | A customer completes a first purchase or starts a subscription or free trial. The email says which. | On | On |
 | **Renewal payment** | A recurring subscription payment is collected. One per renewal. | Off | Off |
 | **SEPA payment initiated** | A SEPA debit for a sale was initiated and is awaiting settlement. | On | None |
 | **Subscription canceled** | A customer cancels a subscription from the [customer portal](/customer-portal/overview). | Off | On |
-| **Payment failed** | A renewal charge was declined. At most twice per failed renewal: on the first decline and when retries stop. | Off | On |
-| **New dispute** | A customer opens a chargeback. | Always on | Off |
-| **Dispute resolved** | A chargeback is closed, won or lost. | On | Off |
-| **Payout sent** | A [payout](/payouts/overview) to your connected account is on the way. | On | Off |
+| **Payment failed** | A renewal charge was declined. At most twice per failed renewal: on the first decline and when retries stop. | Off | Off |
+| **New dispute** | A customer opens a chargeback. | Always on | On |
+| **Dispute resolved** | A chargeback is closed, won or lost. | On | On |
+| **Payout sent** | A [payout](/payouts/overview) to your connected account is on the way. | On | On |
 | **Business verification** | Your [business verification](/getstarted/review-process) passes or fails. | Always on | None |
 
 **New dispute** and **Business verification** emails can't be turned off. A new dispute carries the deadline for sending evidence, and missing it loses the dispute.
