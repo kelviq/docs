@@ -18,7 +18,7 @@ If that payment method fails because it has expired, has insufficient funds, or 
 
 ## How customers pay a failed card invoice
 
-If an automatic card payment fails, your customer gets an email with a link to pay the invoice. They can also open **Billing settings** in the customer portal sidebar to add or update a payment method.
+If an automatic card payment fails, your customer gets an email with a link to pay the invoice. In the customer portal, the order shows **Pay now** and **Update card**. They can also open **Billing settings** in the portal sidebar to add or update a payment method.
 
 Paying an invoice manually does not turn off automatic payments. The customer's payment authorization remains active for future renewals.
 
@@ -47,10 +47,10 @@ The default payment method is used as a fallback if the payment method attached 
 2. They find the payment method they want to use as the default.
 3. They click the star icon next to it (**Set as default**).
 
-The portal adds a **DEFAULT** badge to the selected payment method.
+The portal marks the selected payment method **Default**. A card close to its expiry date shows **Expires soon**.
 
 <Frame>
-  <img src="/images/customer-portal/saved-payment-methods.webp" alt="Saved payment methods with a Visa card marked DEFAULT and a Mastercard with star and trash icons" />
+  <img src="/images/customer-portal/saved-payment-methods.webp" alt="Saved payment methods with a Visa card marked Default, a Mastercard marked Expires soon and an Amex card, with star and trash icons" />
 </Frame>
 
 ### Delete a payment method
@@ -60,3 +60,8 @@ To delete the default payment method, a customer first sets another one as defau
 1. The customer opens **Billing settings** in the customer portal sidebar.
 2. They find the payment method they want to remove.
 3. They click the trash icon next to it.
+4. They click **Remove payment method** to confirm.
+
+<Frame>
+  <img src="/images/customer-portal/remove-payment-method.webp" alt="The Remove Mastercard 5454? dialog with Keep it and Remove payment method" style={{ maxWidth: "520px" }} />
+</Frame>
