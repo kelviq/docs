@@ -30,10 +30,10 @@ The portal uses passwordless, secure access.
 
 ## My Orders
 
-This is the home screen. It lists everything the customer owns. They can click on a specific product to see details.
+This is the home screen. It lists everything the customer owns. Each card shows the price and the order's status, such as **Active**, **Trialing**, **Paused**, **Past due** or the date it cancels. They can click a card to see details.
 
 <Frame>
-  <img src="/images/orders-list.webp" alt="My Orders with three products: Pixel UI Kit, Acme API on trial, and Acme Analytics" />
+  <img src="/images/orders-list.webp" alt="My Orders with six order cards, each with its price and status: active, trialing, past due with a failed payment, canceling on a date, and paused" />
 </Frame>
 
 If the customer has bought under more than one name with the same email, each order shows the customer it belongs to. A filter at the top of **My Orders** shows one customer's orders at a time.
@@ -67,10 +67,10 @@ For metered products, customers see real-time data. They can track API calls, st
 
 ## Subscription management
 
-Customers have control over their lifecycle without contacting you. They manage a subscription from the product's **Settings** tab.
+Customers have control over their lifecycle without contacting you. A line under the product name says what happens next, such as the renewal date and price. They manage a subscription from the product's **Settings** tab.
 
 <Frame>
-  <img src="/images/customer-portal/subscription-settings.webp" alt="The Settings tab of an Acme Analytics subscription with the current Pro plan, Change plan, and Cancel subscription under Danger zone" />
+  <img src="/images/customer-portal/subscription-settings.webp" alt="The Settings tab of an Acme Analytics subscription with its renewal date and price, the current Pro plan, Change plan, and Cancel subscription under Danger zone" />
 </Frame>
 
 * **Change plans**
@@ -81,7 +81,15 @@ Customers have control over their lifecycle without contacting you. They manage 
   In **Billing settings**, customers add cards, set a default and remove cards. Each product or subscription shows the card it's billed to. See [Managing payment methods](/customer-portal/managing-payment-methods).
 
 <Frame>
-  <img src="/images/update-payment-modal.webp" alt="Saved payment methods in Billing settings, with a default Visa card and a Mastercard" />
+  <img src="/images/update-payment-modal.webp" alt="Saved payment methods in Billing settings, with a default Visa card, a Mastercard that expires soon and an Amex card" />
+</Frame>
+
+### Failed payments
+
+When a renewal payment fails, the order says **Your last payment didn't go through**. The customer clicks **Pay now** to pay the open invoice, or **Update card** to change their card.
+
+<Frame>
+  <img src="/images/customer-portal/order-payment-failed.webp" alt="An Acme Mail order marked Past due, with Your last payment didn't go through, Pay now and Update card" />
 </Frame>
 
 ## Invoices
@@ -89,7 +97,7 @@ Customers have control over their lifecycle without contacting you. They manage 
 The product's **Invoices** tab lists its invoices. Customers can download each invoice as a PDF, and click **Pay now** on an unpaid one.
 
 <Frame>
-  <img src="/images/invoices-tab.webp" alt="The Invoices tab of an Acme Analytics subscription with a paid invoice and download and edit actions" />
+  <img src="/images/invoices-tab.webp" alt="The Invoices tab of an Acme Mail subscription with an open invoice and its Pay now button above three paid invoices" />
 </Frame>
 
 ## Billing settings
@@ -97,5 +105,5 @@ The product's **Invoices** tab lists its invoices. Customers can download each i
 **Billing settings** in the portal sidebar lists each customer record with its products and subscriptions, the payment method each one uses, and the record's **Saved payment methods**.
 
 <Frame>
-  <img src="/images/billing-settings.webp" alt="Billing settings with a customer record, its Acme Analytics subscription, saved payment methods, and billing details" />
+  <img src="/images/billing-settings.webp" alt="Billing settings with a customer record, its three products and the card each was charged to, and three saved payment methods" />
 </Frame>
