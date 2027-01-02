@@ -218,7 +218,7 @@ Use `activate_on_payment` when a plan change should not affect access until Kelv
 
 | Payment path | What happens |
 | --- | --- |
-| Saved card with no customer action | Kelviq processes the payment immediately. The updated subscription becomes `active`, and the previous subscription becomes `superseded`. |
+| Saved card with no customer action | Kelviq charges the saved card immediately. The updated subscription becomes `active`, and the previous subscription becomes `superseded`. |
 | UPI, 3DS, or another method requiring customer action | The updated subscription starts as `incomplete`. The existing subscription stays `active` until payment succeeds. |
 | Payment succeeds | The updated subscription becomes `active`, and the previous subscription becomes `superseded`. |
 | The immediate charge fails, or payment is not completed before expiry | The updated subscription becomes `incomplete_expired`. The existing subscription remains `active`. |

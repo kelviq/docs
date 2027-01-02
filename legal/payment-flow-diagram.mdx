@@ -1,6 +1,6 @@
 ---
-title: "Payment Processing"
-sidebarTitle: 'Payment processing'
+title: "Payment Flow"
+sidebarTitle: 'Payment flow'
 description: "Stripe Connect integration and payment flow documentation for Kelviq"
 ---
 
@@ -8,9 +8,10 @@ description: "Stripe Connect integration and payment flow documentation for Kelv
 
 Kelviq uses Stripe Connect with **separate charges and transfers** as its payment integration model. Under this model:
 
-- **Kelviq is the Merchant of Record (MoR)** for all transactions. The payment charge is created on Kelviq's platform Stripe account.
-- After a successful charge, Kelviq initiates a **separate transfer** to the Seller's Stripe Connected Account for the Seller's share of the revenue (Net Revenue).
-- Kelviq deducts Platform Fees and applicable taxes before transferring funds to the Seller.
+- **Kelviq is the authorized reseller and Merchant of Record (MoR)** for every sale. Kelviq sells the product to the Buyer in its own name, and the charge is created on Kelviq's platform Stripe account only.
+- What the Buyer pays belongs to Kelviq and settles to Kelviq's Stripe balance. Kelviq then owes the Seller the Net Revenue for the product it resold.
+- Kelviq deducts Platform Fees and applicable taxes to work out the Net Revenue.
+- When the Seller withdraws its available balance, Kelviq makes a **separate transfer** of Net Revenue to the Seller's Stripe Connected Account.
 - The Buyer sees "KELVIQ" (or a Kelviq-branded descriptor) on their bank or card statement.
 - Kelviq is responsible for refunds, disputes, and chargebacks as the settlement merchant.
 
@@ -24,7 +25,7 @@ Kelviq uses Stripe Connect with **separate charges and transfers** as its paymen
     Platform Stripe account that receives the charge
   </Card>
   <Card title="Seller">
-    Stripe Express Connected Account that receives transfers
+    Supplies the product. Has a Stripe Express Connected Account that receives transfers from Kelviq. No charge is created on it
   </Card>
   <Card title="Stripe">
     Payment processor handling charges, transfers, and payouts
@@ -51,11 +52,14 @@ The following describes the step-by-step payment flow for a standard purchase th
   <Step title="Fee Calculation">
     Kelviq deducts: Platform Fee + Applicable Taxes = Net Revenue for Seller.
   </Step>
+  <Step title="Balance Credited">
+    Once the payment has cleared, the Net Revenue is added to the Seller's available balance.
+  </Step>
   <Step title="Transfer Initiated">
-    Kelviq initiates separate Transfer to Seller's Connected Account.
+    When the Seller withdraws, Kelviq makes a separate Transfer from its Stripe balance to the Seller's Connected Account.
   </Step>
   <Step title="Payout to Seller">
-    Stripe processes payout to Seller's bank account on schedule.
+    Stripe pays out from the Connected Account to the Seller's bank account.
   </Step>
 </Steps>
 
@@ -89,7 +93,7 @@ Refunds can be initiated by either the Seller or through Kelviq as the Merchant 
     The Seller reviews the request and can issue a refund directly through the Seller Dashboard. If the request is made through Kelviq, Kelviq reviews it against the applicable refund policy.
   </Step>
   <Step title="Processing">
-    Once approved, the refund is processed through Stripe. The refund is issued to the Buyer's original payment method. The refunded amount is deducted from the Seller's balance.
+    Once approved, Kelviq issues the refund from its Stripe balance to the Buyer's original payment method. The refunded amount is then deducted from the Seller's balance.
   </Step>
 </Steps>
 
@@ -108,13 +112,13 @@ When a Buyer files a chargeback with their bank, the dispute flow is handled by 
     Seller provides evidence within the due date mentioned in the notification.
   </Step>
   <Step title="Response Submitted">
-    Kelviq compiles and submits dispute response to Stripe.
+    Kelviq compiles the evidence and responds to the dispute as the merchant.
   </Step>
   <Step title="Card Network Review">
     Card network reviews and decides (typically 60-75 days).
   </Step>
   <Step title="Resolution">
-    **Won:** Funds returned to Kelviq/Seller. **Lost:** Chargeback amount + $15 dispute fee deducted from Seller's balance.
+    **Won:** The payment stays with Kelviq and the sale stands. **Lost:** The chargeback is debited from Kelviq's Stripe balance, and Kelviq deducts the amount from the Seller's balance. The $15 dispute fee applies whatever the outcome.
   </Step>
 </Steps>
 
@@ -127,8 +131,9 @@ When a Buyer files a chargeback with their bank, the dispute flow is handled by 
 | Account type | Stripe Connect with separate charges and transfers |
 | Platform account | Kelviq, Inc. (standard Stripe account) |
 | Connected accounts | Express accounts for Sellers (Stripe-hosted onboarding) |
-| Charge creation | PaymentIntent created on Kelviq's platform account |
-| Transfer | Separate Transfer object to Seller's Connected Account after successful charge |
+| Charge creation | PaymentIntent created on Kelviq's platform account. No `on_behalf_of` and no destination charges |
+| Connected accounts | Receive transfers from Kelviq. No charge is created on a Connected Account |
+| Transfer | Separate Transfer object to Seller's Connected Account when the Seller withdraws cleared Net Revenue |
 | Statement descriptor | Set on the PaymentIntent, shows "KELVIQ" or a Kelviq-branded descriptor |
 | Payout schedule | Manual withdrawals; Sellers can withdraw available balance anytime |
 
