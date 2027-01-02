@@ -6,7 +6,7 @@ description: "End-to-end user flow documentation for the Kelviq Merchant of Reco
 
 ## 1. Overview
 
-This document describes the end-to-end user flow for both Sellers and Buyers on the Kelviq platform. Kelviq operates as a Merchant of Record (MoR) for digital product sellers, meaning Kelviq is the legal seller to the Buyer for all transactions processed through Kelviq Checkout.
+This document describes the end-to-end user flow for both Sellers and Buyers on the Kelviq platform. Kelviq is the authorized reseller and Merchant of Record (MoR) for the digital products it sells. Sellers supply their products to Kelviq, and Kelviq is the legal seller to the Buyer for every sale made through Kelviq Checkout.
 
 The flows described below demonstrate how Kelviq clearly identifies itself as the MoR at every touchpoint, ensuring compliance with card network rules and providing transparency to Buyers about who they are transacting with.
 
@@ -14,13 +14,13 @@ The flows described below demonstrate how Kelviq clearly identifies itself as th
 
 <CardGroup cols={1}>
   <Card title="Kelviq (Platform/MoR)">
-    Kelviq, Inc. operates the platform, hosts the checkout experience, processes payments through Stripe, and acts as the Merchant of Record for all transactions. Kelviq appears on Buyer bank statements, issues receipts and invoices, and handles refunds and disputes.
+    Kelviq, Inc. operates the platform, hosts the checkout experience, and sells the products to Buyers in its own name as authorized reseller and Merchant of Record. Kelviq takes payment through Stripe, appears on Buyer bank statements, issues receipts and invoices, and handles refunds and disputes.
   </Card>
   <Card title="Seller (Connected Account)">
-    The digital product creator who lists products on the platform, sets pricing, and is responsible for product quality, content, and customer support. The Seller receives payouts through a Stripe Express Connected Account after fees and reserves are deducted.
+    The digital product creator who supplies products to Kelviq for resale, sets the list price, and is responsible for product quality, content, and customer support. Kelviq pays the Seller the Net Revenue for each sale through a Stripe Express Connected Account, after fees and reserves are deducted.
   </Card>
   <Card title="Buyer (End Customer)">
-    The person or entity purchasing a digital product through Kelviq Checkout. The Buyer's payment relationship is with Kelviq as the MoR.
+    The person or entity purchasing a digital product through Kelviq Checkout. The Buyer buys the product from Kelviq, and the contract of sale is with Kelviq.
   </Card>
   <Card title="Stripe (Payment Processor)">
     Stripe, Inc. provides the payment infrastructure. Kelviq uses Stripe Connect with separate charges and transfers. Kelviq's platform Stripe account receives the payment, and a separate transfer is made to the Seller's Connected Account.
@@ -29,7 +29,7 @@ The flows described below demonstrate how Kelviq clearly identifies itself as th
 
 ## 3. Seller Onboarding Flow
 
-The Seller onboarding flow ensures KYC compliance, business verification, and proper agreement acceptance before any live payments are processed.
+The Seller onboarding flow ensures KYC compliance, business verification, and proper agreement acceptance before any live sales are made.
 
 <Steps>
   <Step title="Account Creation">
@@ -39,7 +39,7 @@ The Seller onboarding flow ensures KYC compliance, business verification, and pr
     Seller provides business information and product details for review.
   </Step>
   <Step title="Agreement Acceptance">
-    Seller reviews and accepts the Kelviq Seller Master Service Agreement, which includes acknowledgment of Kelviq's role as MoR.
+    Seller reviews and accepts the Kelviq Seller Master Service Agreement, under which the Seller appoints Kelviq as its authorized reseller and Merchant of Record.
   </Step>
   <Step title="Stripe Connect Onboarding">
     Seller is redirected to Stripe Express onboarding to complete identity verification, business verification, and payout setup.
@@ -58,7 +58,7 @@ The Buyer purchase flow ensures the Buyer clearly understands that Kelviq is the
 
 <Steps>
   <Step title="Product Discovery">
-    Buyer finds the Seller's product through the Seller's website, marketing, or other channels. The Seller's branding is present at this stage.
+    Buyer finds the Seller's product through the Seller's website, marketing, or other channels. The Seller's branding is present at this stage, and the Seller's site states that orders are sold by Kelviq.
   </Step>
   <Step title="Checkout Initiation">
     Buyer clicks a purchase link and is directed to a Kelviq-hosted checkout page. The checkout page displays Kelviq branding and clearly identifies Kelviq as the Merchant of Record.
@@ -134,7 +134,8 @@ The following table summarizes where and how Kelviq is identified as the Merchan
 | Touchpoint | Kelviq Identified as MoR |
 |------------|--------------------------|
 | Checkout Page | Yes - Kelviq branding and legal name displayed |
-| Payment Form | Yes - Kelviq is the entity processing the payment |
+| Seller's Website | Yes - States that orders are sold by Kelviq as reseller and MoR |
+| Payment Form | Yes - Kelviq is the merchant taking the payment |
 | Buyer Terms Link | Yes - Links to Kelviq Buyer Terms |
 | Email Receipt | Yes - Issued by Kelviq, Inc. with contact info |
 | Bank Statement | Yes - Descriptor shows "KELVIQ" |

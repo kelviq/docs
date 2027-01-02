@@ -1,17 +1,21 @@
 ---
 title: 'WooCommerce'
-description: 'Take payments in your WooCommerce store with Kelviq checkout'
+description: 'Let shoppers in your WooCommerce store buy your digital products at Kelviq checkout, where Kelviq is the seller'
 ---
 
-Add Kelviq as a payment method in your [WooCommerce](https://woocommerce.com) store. Shoppers fill their cart as usual, pay on a secure Kelviq checkout, and come back to your store. Kelviq is the Merchant of Record: it takes the payment, charges the right sales tax or VAT for the shopper's country, and sends the invoice.
+Offer Kelviq at the checkout of your [WooCommerce](https://woocommerce.com) store. Shoppers fill their cart as usual, choose Kelviq, complete the purchase on a secure Kelviq checkout, and come back to your store. Kelviq is the Merchant of Record: the seller of the order. It charges the shopper, adds the right sales tax or VAT for the shopper's country, and sends the invoice.
 
 <Warning>
   Kelviq for WooCommerce is for digital products, software and subscriptions. Don't use it to sell physical goods.
 </Warning>
 
+<Note>
+  Kelviq is the seller of every item a shopper pays for with Kelviq. Each item must be a digital product from the store Kelviq reviewed. Ask Kelviq before you use the plugin on another store or domain.
+</Note>
+
 ## How it works
 
-1. The shopper places an order and chooses the Kelviq payment method.
+1. The shopper places an order and chooses Kelviq at your store's checkout.
 2. They're taken to Kelviq checkout to pay the order total, with cards, Apple Pay, Google Pay and the other [payment methods](/checkout/payment-methods) you've turned on.
 3. Kelviq tells your store the payment succeeded, and the shopper returns to the order confirmation page. Before marking the order paid, the plugin checks the payment with the Kelviq API.
 
@@ -29,7 +33,7 @@ You need:
   3. Copy the plan's **identifier**, for example `woocommerce-order`.
 
 <Tip>
-  Set up everything in [sandbox mode](/guides/sandbox) first, with a sandbox API key and plan. You can then pay with [test cards](/guides/test-payments) before taking real payments.
+  Set up everything in [sandbox mode](/guides/sandbox) first, with a sandbox API key and plan. You can then pay with [test cards](/guides/test-payments) before you go live.
 </Tip>
 
 ## Install the plugin
